@@ -305,7 +305,8 @@ const RULES = {
     [null, /[\w./-]+/]
   ],
   html: [
-    ['comment', /<!--[\s\S]*?(?:-->|$)/],
+    // -{2} instead of -- keeps "<!--" out of the source: parsers like semgrep read it as an HTML-style comment
+    ['comment', /<!-{2}[\s\S]*?(?:-{2}>|$)/],
     ['comment', /\{\{!--[\s\S]*?(?:--\}\}|$)/],
     ['keyword', /<!DOCTYPE[^>]*>/i],
     [highlightTag, /<\/?[A-Za-z][\w:-]*(?:\s+[^\s"'>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*\/?>/],
