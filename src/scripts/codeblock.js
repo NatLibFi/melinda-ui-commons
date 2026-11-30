@@ -157,7 +157,8 @@ function highlightCodeblock(codeblock) {
     return;
   }
 
-  code.innerHTML = highlightCode(code.textContent, language);
+  // highlightCode escapes all text; it only adds <span class="code-…"> wrappers
+  code.innerHTML = highlightCode(code.textContent, language); // njsscan-ignore: dom_xss
 }
 
 function getCodeElement(codeblock) {
