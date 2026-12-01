@@ -8,8 +8,9 @@
   /* Hidden by default */
   position: fixed;
   /* Stay in place */
-  z-index: 3;
-  /* Sit on top */
+  z-index: 6;
+  /* Sit on top: above the toolbar dropdowns (4 pinned, 5 open) and the navbar
+     dropdowns; snackbars (6) come after the modal in the page and stay visible */
   left: 0;
   top: 0;
   width: 100%;
