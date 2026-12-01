@@ -220,12 +220,13 @@
 
       }
 
+      /* Pinned: part of the page layout, so no shadow */
       &.pin {
         width: 100%;
         display: flex;
         position: relative;
         z-index: 4;
-        box-shadow: 0 0.75rem 2rem -2rem rgb(0, 20, 42);
+        box-shadow: none;
 
         .dropdown-header {
 
@@ -251,6 +252,120 @@
   }
 
 }
+
+/* ---------------------------------------------------------------------------- */
+/* Buttons, Font Awesome icons and instant actions                              */
+/*                                                                              */
+/* An action can be a <button class="toolbar-action"> (recommended: keyboard   */
+/* and aria-expanded work) and its icons Font Awesome <i> elements:             */
+/*   <i class="fa-regular fa-download"> in .toolbar-action-icon                 */
+/*   <i class="fa-regular fa-chevron-down"> in .toolbar-action-icon.icon-expand */
+/* The chevron turns up when the dropdown is open and becomes a pin when the    */
+/* dropdown is pinned. An action without a dropdown (no ...Dropdown element) is */
+/* an instant action: leave out the .icon-expand icon.                          */
+
+.toolbar .toolbar-actions .toolbar-action {
+
+  &:is(button) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    min-height: 0;
+    height: auto;
+  }
+
+  &:is(button):hover:not(:disabled) {
+    background: none;
+  }
+
+  &:focus-visible {
+    outline: 0.2rem solid var(--style-color-primary);
+    outline-offset: 0.2rem;
+    border-radius: 0.25rem;
+  }
+
+  &:is([disabled], :disabled) {
+    cursor: default;
+
+    .toolbar-action-text,
+    .toolbar-action-icon {
+      color: var(--style-color-neutral-100);
+      text-decoration: none;
+    }
+  }
+
+  .toolbar-action-icon i {
+    font-size: var(--font-size-icon-large);
+  }
+
+  .toolbar-action-icon.icon-expand i {
+    transition: transform 0.15s ease-in-out;
+  }
+
+  &.expanded .toolbar-action-icon.icon-expand i {
+    transform: rotate(180deg);
+  }
+
+  &.pinned .toolbar-action-icon.icon-expand i {
+    transform: none;
+
+    &::before {
+      content: "\f08d"; /* fa-thumbtack */
+    }
+  }
+}
+
+.toolbar .toolbar-dropdowns .dropdown-header-buttons button i {
+  margin-left: var(--spacing-8);
+}
+
+/* The header text can be a heading (<h2 class="dropdown-header-text">) */
+.toolbar .toolbar-dropdowns .dropdown-header .dropdown-header-text {
+  margin: 0;
+}
+
+
+/* ---------------------------------------------------------------------------- */
+/* Compact toolbar: .toolbar.toolbar-compact                                    */
+/* For a row of many actions (an application's log or record actions): the     */
+/* actions are as wide as their content, 32 px apart, wrap to more lines on     */
+/* small screens; link M text and 20 px icons, 8 px between icon and text.      */
+
+.toolbar.toolbar-compact {
+  margin: 0;
+
+  .toolbar-actions {
+    flex-wrap: wrap;
+    height: auto;
+    gap: var(--spacing-12) var(--spacing-32);
+    margin: 0;
+    padding: var(--spacing-20) var(--layout-page-margin, var(--spacing-24));
+
+    .toolbar-action {
+      width: auto;
+      gap: var(--spacing-8);
+
+      .toolbar-action-text {
+        padding: 0;
+        font-size: var(--font-size-link-medium);
+      }
+
+      .toolbar-action-icon :is(i, span) {
+        font-size: var(--font-size-icon-small);
+      }
+    }
+  }
+
+  .toolbar-dropdowns .toolbar-dropdown .dropdown-content {
+    padding: var(--spacing-24) var(--layout-page-margin, var(--spacing-40)) var(--spacing-40);
+  }
+}
+
 
 /* ---------------------------------------------------------------------------- */
 /* Kansalliskirjasto style                                                      */
