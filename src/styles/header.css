@@ -38,6 +38,8 @@
 /*   Menu dropdown link   button.menu-link.menu-link-dropdown                   */
 /*                        aria-expanded, with .menu-link-chevron after the text */
 /*   Menu outlined link   a.menu-link.menu-link-outlined (login, user menu)     */
+/*   Menu bar variations  .header-menu-bar-white (own coloured logo),           */
+/*                        .header-menu-bar-dark (white logo on Blue 100)        */
 /*                                                                              */
 /* Hover: Link Blue, 2 px underline 2 px under the text (dropdown chevron: 2 px */
 /* line 4 px under the chevron, 2 px wider on both sides). Focus: Link Blue,    */
@@ -143,8 +145,12 @@
 }
 
 /* Kansalliskirjasto: a Blue 40 line separates the white menu bar from a white page */
-[data-style="kansalliskirjasto"] .header-menu-bar {
-  border-bottom: 1px solid var(--style-color-primary-40);
+/* Scoped: stops at a nested [data-style="melinda"] subtree, so a Melinda example inside */
+/* a Kansalliskirjasto page keeps the Melinda look. :scope keeps the specificity.       */
+@scope ([data-style="kansalliskirjasto"]) to ([data-style="melinda"]) {
+  :scope .header-menu-bar {
+    border-bottom: 1px solid var(--style-color-primary-40);
+  }
 }
 
 /* White menu bar with Blue 100 links in both styles: a header variation for a */
@@ -154,6 +160,17 @@
   --menu-link-hover-color: var(--style-color-link);
   border-bottom: 1px solid var(--style-color-primary-40);
   background-color: var(--style-color-background);
+}
+
+/* Dark menu bar: Blue 100 (Melinda dark blue) with the white logo and white    */
+/* links in all states (inverse menu links, p.55), for a header on a dark page. */
+/* A Blue 40 line separates it from the link bar of the same colour.           */
+.header-menu-bar.header-menu-bar-dark {
+  --menu-link-color: var(--style-color-on-primary);
+  --menu-link-hover-color: var(--style-color-on-primary);
+  border-top: 1px solid var(--style-color-primary-40);
+  border-bottom: none;
+  background-color: var(--style-color-primary);
 }
 
 .header-logo {
@@ -425,18 +442,29 @@ button.header-icon-button {
     padding: var(--spacing-8) var(--spacing-16);
   }
 
+  /* The logo area shrinks to leave room for the icon buttons: the logo keeps its */
+  /* size and a long service name wraps to two or three short lines.             */
   .header-logo {
+    flex-shrink: 1;
     gap: var(--spacing-12);
     min-width: 0;
 
     img,
     img.header-logo-natlib {
+      flex-shrink: 0;
+      max-width: none;
       max-height: 40px;
     }
   }
 
   .header-service-name {
-    font-size: var(--font-size-heading-s);
+    min-width: 0;
+    font-size: var(--font-size-heading-xs);
+    line-height: 1.15;
+  }
+
+  .header-mobile-links {
+    flex-shrink: 0;
   }
 
   .header-menu-bar .header-navigation,
@@ -446,6 +474,37 @@ button.header-icon-button {
 
   .header-mobile-links {
     display: flex;
+  }
+}
+
+/* Very narrow headers: no room for the service name next to the logo and the  */
+/* icon buttons. The logo has the name of the National Library in it.          */
+@container site-header (max-width: 22rem) {
+  .header-service-name {
+    display: none;
+  }
+}
+
+/* Narrower than a phone (an embedded or zoomed header): a 32 px logo, tighter  */
+/* spacing and 36 px icon buttons keep the logo and the buttons on one row.    */
+@container site-header (max-width: 20rem) {
+  .header-menu-bar {
+    gap: var(--spacing-8);
+    padding: var(--spacing-8) var(--spacing-12);
+  }
+
+  .header-logo img,
+  .header-logo img.header-logo-natlib {
+    max-height: 32px;
+  }
+
+  .header-mobile-links li + li::before {
+    margin: 0 var(--spacing-4);
+  }
+
+  .header-icon-button {
+    width: 36px;
+    height: 36px;
   }
 }
 

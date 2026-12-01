@@ -273,35 +273,39 @@
 /*    separate National Library banner is not shown            */
 /*  - smaller type: Heading S headings, Body S text and links   */
 
-[data-style="kansalliskirjasto"] .footer {
+/* Scoped: stops at a nested [data-style="melinda"] subtree, so a Melinda example inside */
+/* a Kansalliskirjasto page keeps the Melinda look. :scope keeps the specificity.       */
+@scope ([data-style="kansalliskirjasto"]) to ([data-style="melinda"]) {
+  :scope .footer {
 
-  .melinda-banner {
-    padding: 48px 64px;
-    gap: 48px;
-  }
+    .melinda-banner {
+      padding: 48px 64px;
+      gap: 48px;
+    }
 
-  .melinda-logo img {
-    max-height: 90px;
-    margin-bottom: 24px;
-  }
+    .melinda-logo img {
+      max-height: 90px;
+      margin-bottom: 24px;
+    }
 
-  .footer-heading {
-    font-size: var(--font-size-headline-small);
-    padding-bottom: 16px;
-  }
+    .footer-heading {
+      font-size: var(--font-size-headline-small);
+      padding-bottom: 16px;
+    }
 
-  .footer-heading-small,
-  .footer-text,
-  .footer-paragraph {
-    font-size: var(--font-size-content-small);
-  }
+    .footer-heading-small,
+    .footer-text,
+    .footer-paragraph {
+      font-size: var(--font-size-content-small);
+    }
 
-  .footer-link-text,
-  .footer-email {
-    font-size: var(--font-size-link-small);
-  }
+    .footer-link-text,
+    .footer-email {
+      font-size: var(--font-size-link-small);
+    }
 
-  .footer-link-list {
-    gap: 12px;
+    .footer-link-list {
+      gap: 12px;
+    }
   }
 }

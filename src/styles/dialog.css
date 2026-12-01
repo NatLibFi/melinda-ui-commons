@@ -101,46 +101,50 @@ dialog:modal {
 /*  - square corners, dark blue backdrop                                        */
 /*  - left aligned Heading S headline and Blue 100 text                         */
 
-[data-style="kansalliskirjasto"] dialog,
-dialog[data-style="kansalliskirjasto"] {
-  border-radius: 0px;
-  padding: 24px;
-  color: var(--style-color-primary);
-
-  &::backdrop {
-    background: rgba(0, 40, 85, 0.6);
-  }
-
-  &:modal {
+/* Scoped: stops at a nested [data-style="melinda"] subtree, so a Melinda example inside */
+/* a Kansalliskirjasto page keeps the Melinda look. :scope keeps the specificity.       */
+@scope ([data-style="kansalliskirjasto"]) to ([data-style="melinda"]) {
+  :scope dialog,
+  dialog:scope {
+    border-radius: 0px;
+    padding: 24px;
     color: var(--style-color-primary);
-  }
 
-  .dialog-icon {
-    justify-content: flex-start;
-    padding: 0px 0px 16px 0px;
-  }
+    &::backdrop {
+      background: rgba(0, 40, 85, 0.6);
+    }
 
-  .dialog-headline {
-    justify-content: flex-start;
-    padding: 0px;
-    font-family: var(--font-family-headline);
-    font-weight: var(--font-weight-headline);
-  }
+    &:modal {
+      color: var(--style-color-primary);
+    }
 
-  .dialog-supporting-text {
-    color: var(--style-color-primary);
-    padding-left: 0px;
-    padding-right: 0px;
-    padding-top: 16px;
-    padding-bottom: 24px;
-  }
+    .dialog-icon {
+      justify-content: flex-start;
+      padding: 0px 0px 16px 0px;
+    }
 
-  .dialog-actions {
-    gap: 16px;
-    padding: 0px;
+    .dialog-headline {
+      justify-content: flex-start;
+      padding: 0px;
+      font-family: var(--font-family-headline);
+      font-weight: var(--font-weight-headline);
+    }
 
-    button {
-      margin-left: 0px;
+    .dialog-supporting-text {
+      color: var(--style-color-primary);
+      padding-left: 0px;
+      padding-right: 0px;
+      padding-top: 16px;
+      padding-bottom: 24px;
+    }
+
+    .dialog-actions {
+      gap: 16px;
+      padding: 0px;
+
+      button {
+        margin-left: 0px;
+      }
     }
   }
 }

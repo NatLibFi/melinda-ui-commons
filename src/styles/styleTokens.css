@@ -232,8 +232,22 @@
 /* them with data-style-only. The version for the other style is hidden.        */
 /*   <img data-style-only="melinda" ...>                                        */
 /*   <img data-style-only="kansalliskirjasto" ...>                              */
+/* The nearest data-style decides, so a style subtree inside a page of the      */
+/* other style shows its own version (@scope stops at the nested style).        */
 
-:root:not([data-style="kansalliskirjasto"]) [data-style-only="kansalliskirjasto"],
-[data-style="kansalliskirjasto"] [data-style-only="melinda"] {
+/* No data-style anywhere above: the Melinda style is used */
+[data-style-only="kansalliskirjasto"]:not(:where([data-style] *)) {
   display: none !important;
+}
+
+@scope ([data-style="melinda"]) to ([data-style="kansalliskirjasto"]) {
+  [data-style-only="kansalliskirjasto"] {
+    display: none !important;
+  }
+}
+
+@scope ([data-style="kansalliskirjasto"]) to ([data-style="melinda"]) {
+  [data-style-only="melinda"] {
+    display: none !important;
+  }
 }

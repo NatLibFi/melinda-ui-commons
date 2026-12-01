@@ -259,30 +259,34 @@
 /*  - 16 px between icon and text                                               */
 /*  - focus and expanded state: 2 px Blue 100 outline with 4 px radius          */
 
-[data-style="kansalliskirjasto"] .toolbar {
+/* Scoped: stops at a nested [data-style="melinda"] subtree, so a Melinda example inside */
+/* a Kansalliskirjasto page keeps the Melinda look. :scope keeps the specificity.       */
+@scope ([data-style="kansalliskirjasto"]) to ([data-style="melinda"]) {
+  :scope .toolbar {
 
-  .toolbar-actions .toolbar-action {
-    color: var(--style-color-link);
-
-    .toolbar-action-text {
-      padding-left: 16px;
-    }
-
-    &:hover {
+    .toolbar-actions .toolbar-action {
       color: var(--style-color-link);
+
+      .toolbar-action-text {
+        padding-left: 16px;
+      }
+
+      &:hover {
+        color: var(--style-color-link);
+      }
+
+      &.expanded,
+      &:active:not([disabled]),
+      &:focus-visible {
+        color: var(--style-color-link-hover);
+        outline: 2px solid var(--style-color-primary);
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
     }
 
-    &.expanded,
-    &:active:not([disabled]),
-    &:focus-visible {
-      color: var(--style-color-link-hover);
-      outline: 2px solid var(--style-color-primary);
-      outline-offset: 4px;
-      border-radius: 4px;
+    .toolbar-dropdowns .toolbar-dropdown .dropdown-content .dropdown-header {
+      border-bottom-width: 1px;
     }
-  }
-
-  .toolbar-dropdowns .toolbar-dropdown .dropdown-content .dropdown-header {
-    border-bottom-width: 1px;
   }
 }
