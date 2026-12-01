@@ -16,55 +16,7 @@
 
     .panel-content {
 
-      &#panelContentForm {
-
-        form#loginForm {
-
-          .form-container {
-
-            .form-content {
-
-              button#passwordVisibilityButton {
-                background-color: transparent;
-                border-color: transparent;
-
-                span {
-                  /* passing pointer events to parent element (button) */
-                  pointer-events: none;
-
-                  &:after {
-                    content: 'visibility_off';
-                  }
-                }
-
-                &.visibility-on {
-
-                  span:after {
-                    content: 'visibility';
-                  }
-
-                }
-
-                &:hover {
-                  background-color: var(--style-color-primary);
-                  border-color: var(--style-color-primary);
-
-                  span {
-                    color: var(--style-color-on-primary);
-                    background-color: var(--style-color-primary);
-                    border-color: var(--style-color-primary);
-                  }
-                }
-
-              }
-
-            }
-
-          }
-
-        }
-
-      }
+      /* The login form itself: loginform.css */
 
       &#panelContentInstructions {
 
