@@ -58,6 +58,15 @@
 /*   Partner logos        .site-footer-partners: logos on the bottom of the     */
 /*                        footer on a Blue 20 band (p.63 Finna)                 */
 /*                                                                              */
+/* Width: the footer background runs the full width of the page, its content   */
+/* (sections, partner logos, identifier banner) is in the page content column  */
+/* of layout.css (at most --layout-content-width 1200 px, centred, at least     */
+/* 48 px on the sides), as on kansalliskirjasto.fi: the footer lines up with    */
+/* the header (header.css) and the page content.                                */
+/*   .site-footer.footer-full-width   content the full width of the page with   */
+/*                                    48 px padding, for applications whose     */
+/*                                    pages use the full width (tools)          */
+/*                                                                              */
 /* Layout: the footer is a size container.                                      */
 /*   Desktop (from 56 rem)  four columns aligned to the top, padding 48 px,     */
 /*                          40 px between sections                              */
@@ -87,11 +96,17 @@
 
 
 .site-footer {
+  /* Side padding: 48 px, or more to centre the content in the page column */
+  --footer-padding-inline: max(var(--spacing-48), calc((100% - var(--layout-content-width, 75rem)) / 2));
   container: site-footer / inline-size;
   display: flex;
   flex-direction: column;
   width: 100%;
   font-family: var(--font-family-content);
+}
+
+.site-footer.footer-full-width {
+  --footer-padding-inline: var(--spacing-48);
 }
 
 
@@ -102,7 +117,7 @@
   --site-footer-background: var(--style-color-footer-banner-background);
   --site-footer-text: var(--style-color-footer-text);
   --site-footer-line: var(--style-color-primary-60);
-  padding: var(--spacing-48);
+  padding: var(--spacing-48) var(--footer-padding-inline);
   background-color: var(--site-footer-background);
   color: var(--site-footer-text);
 }
@@ -336,7 +351,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--spacing-32);
-  padding: var(--spacing-24) var(--spacing-48);
+  padding: var(--spacing-24) var(--footer-padding-inline);
   background-color: var(--style-color-primary-20);
 
   img {
@@ -353,7 +368,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-32);
-  padding: var(--spacing-16) var(--spacing-48);
+  padding: var(--spacing-16) var(--footer-padding-inline);
   background-color: var(--style-color-footer-background);
   color: var(--style-color-footer-text);
 
