@@ -39,6 +39,9 @@
 /*   .link-list           Grey 20, lines Grey 40 / Grey 60, Blue 100 text       */
 /*   .link-list.inverse   Blue 100, lines Blue 80 / Blue 60, white text         */
 /*   .link-list-red       Red 60, lines Red 80 / Red 100, Blue 100 text         */
+/*   .link-list-white     White (the page background), lines Grey 20 / Grey 40, */
+/*                        Blue 100 text, no padding: the groups line up with    */
+/*                        the content around them (not in the style guide)      */
 /* Other backgrounds: set --link-list-background, --link-list-border (one       */
 /* shade) and --link-list-border-narrow (two shades) on the .link-list.         */
 /*                                                                              */
@@ -105,6 +108,16 @@
   --link-list-background: var(--style-color-error-60);
   --link-list-border: var(--style-color-error-80);
   --link-list-border-narrow: var(--style-color-error);
+}
+
+
+/* On the page background: no box, so no padding around the groups */
+.link-list-white {
+  --link-list-background: var(--style-color-background);
+  --link-list-border: var(--style-color-neutral-20);
+  --link-list-border-narrow: var(--style-color-neutral-40);
+  --link-list-padding-block: 0;
+  --link-list-padding-inline: 0;
 }
 
 
@@ -210,6 +223,18 @@
 
   .link-list > :last-child {
     margin-bottom: var(--spacing-40);
+  }
+
+  .link-list-white > * {
+    margin-inline: 0;
+  }
+
+  .link-list-white > :first-child {
+    margin-top: 0;
+  }
+
+  .link-list-white > :last-child {
+    margin-bottom: 0;
   }
 
   .link-list-groups {
