@@ -41,8 +41,8 @@
 @import './dialog.css';
 @import './header.css';
 @import './menu.css';
-@import './navbar.css';
-@import './footer.css';
+@import './navbar.css'; /* deprecated, see the README */
+@import './footer.css'; /* deprecated, see the README */
 @import './siteFooter.css';
 @import './page.css';
 @import './panel.css';
@@ -54,7 +54,7 @@
 @import './progressbar.css';
 @import './snackbar.css';
 @import './toolbar.css';
-@import './homepage.css';
+@import './homepage.css'; /* deprecated, see the README */
 @import './loginform.css';
-@import './loginpage.css';
-@import './pageNotFound.css';
+@import './loginpage.css'; /* deprecated, see the README */
+@import './pageNotFound.css'; /* deprecated, see the README */

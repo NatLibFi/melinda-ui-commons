@@ -1,4 +1,14 @@
 /* ---------------------------------------------------------------------------- */
+/* DEPRECATED                                                                   */
+/*                                                                              */
+/* Styles the old Melinda home page (#homePage, .services-*). Use layout.css    */
+/* with linkList.css and contactCard.css (Services landing page template)       */
+/* instead. See "Deprecated stylesheets" in the README for the migration.       */
+/* Removed in the next major version, after the Melinda applications have moved */
+/* over.                                                                        */
+/* ---------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------------------- */
 /* Styles for home page                                                         */
 /* ---------------------------------------------------------------------------- */
 

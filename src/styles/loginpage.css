@@ -1,4 +1,13 @@
 /* ---------------------------------------------------------------------------- */
+/* DEPRECATED                                                                   */
+/*                                                                              */
+/* Styles the old login page (#loginPage). Use layout.css, panel.css,           */
+/* accordion.css and loginform.css (Login page template) instead. See           */
+/* "Deprecated stylesheets" in the README for the migration. Removed in the     */
+/* next major version, after the Melinda applications have moved over.          */
+/* ---------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------------------- */
 /* Styles for login page                                                        */
 /* ---------------------------------------------------------------------------- */
 

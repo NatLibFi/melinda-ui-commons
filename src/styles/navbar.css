@@ -1,3 +1,12 @@
+/* ---------------------------------------------------------------------------- */
+/* DEPRECATED                                                                   */
+/*                                                                              */
+/* Styles the old Melinda navigation bar (#melindaNavbar, .navbar-*). Use       */
+/* header.css (Header) and menu.css (Menu) instead. See "Deprecated             */
+/* stylesheets" in the README for the migration. Removed in the next major      */
+/* version, after the Melinda applications have moved over.                     */
+/* ---------------------------------------------------------------------------- */
+
 /*****************************************************************************/
 /*                                                                           */
 /* Melinda navigation bar stylesheet                                         */
