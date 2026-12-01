@@ -66,6 +66,13 @@
           border-radius: 6px;
           box-shadow: none;
         }
+
+        /* tabs are focusable (role="tab" tabindex="0", panelTabs.js) */
+        &:focus-visible {
+          border-radius: 6px;
+          outline: 2px solid var(--style-color-primary);
+          outline-offset: -2px;
+        }
       }
 
     }
@@ -131,6 +138,16 @@
       }
     }
 
+  }
+}
+
+/* One panel that fills its container, for example a column of the layout grid   */
+/* (layout.css): no padding around the panel, the panel is as wide as the column.  */
+.panels.panels-full-width {
+  padding: 0;
+
+  .panel-container {
+    width: 100%;
   }
 }
 

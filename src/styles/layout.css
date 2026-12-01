@@ -123,6 +123,19 @@
   max-width: none;
 }
 
+/* .layout-centred: back to the centred page column inside a .layout-full-width */
+/* ancestor, for example a page mockup on a full width page. A                 */
+/* .layout-full-width inside it uses the full width again.                      */
+.layout-full-width .layout-centred .layout-container,
+.layout-full-width .layout-container.layout-centred {
+  max-width: calc(var(--layout-content-width) + 2 * var(--layout-page-margin));
+}
+
+.layout-centred .layout-full-width .layout-container,
+.layout-centred .layout-container.layout-full-width {
+  max-width: none;
+}
+
 
 /* ---------------------------------------------------------------------------- */
 /* 12-column grid                                                               */
