@@ -47,6 +47,15 @@
 /* border, 2 px Link Blue on hover and focus. Inverse (.inverse): white in all  */
 /* states.                                                                      */
 /*                                                                              */
+/* Width: the header background runs the full width of the page, its content   */
+/* (link bar, menu bars) is in the page content column of layout.css (at most   */
+/* --layout-content-width 1200 px, centred, with the --layout-page-margin on    */
+/* the sides), as on kansalliskirjasto.fi: the logo and the menus line up with  */
+/* the page content (.layout-container, .hero).                                 */
+/*   .site-header.header-full-width   content the full width of the page with   */
+/*                                    24 px padding, for applications whose     */
+/*                                    pages use the full width (tools)          */
+/*                                                                              */
 /* Mobile (p.58): the header is a size container; under 48 rem the link bar is  */
 /* 36 px with Link S, the menu bar 56 px with 8 / 16 px padding and a 40 px     */
 /* logo, the primary navigation is hidden and the .header-mobile-links (icon    */
@@ -69,11 +78,17 @@
 
 
 .site-header {
+  /* Side padding of the bars: the page margin, or more to centre the content in the page column */
+  --header-padding-inline: max(var(--layout-page-margin, var(--spacing-40)), calc((100% - var(--layout-content-width, 75rem)) / 2));
   container: site-header / inline-size;
   display: flex;
   flex-direction: column;
   width: 100%;
   font-family: var(--font-family-link);
+}
+
+.site-header.header-full-width {
+  --header-padding-inline: var(--spacing-24);
 }
 
 .header-menu-links,
@@ -94,7 +109,7 @@
   justify-content: flex-end;
   gap: var(--spacing-24);
   min-height: 44px;
-  padding: 0 var(--spacing-24);
+  padding: 0 var(--header-padding-inline);
   background-color: var(--style-color-primary);
 }
 
@@ -139,7 +154,7 @@
   align-items: center;
   gap: var(--spacing-40);
   min-height: 90px;
-  padding: var(--spacing-8) var(--spacing-24);
+  padding: var(--spacing-8) var(--header-padding-inline);
   background-color: var(--style-color-header-background);
   color: var(--menu-link-color);
 }
@@ -230,7 +245,7 @@
   display: flex;
   align-items: center;
   min-height: 60px;
-  padding: var(--spacing-8) var(--spacing-24);
+  padding: var(--spacing-8) var(--header-padding-inline);
   background-color: var(--style-color-header-secondary-background);
   color: var(--menu-link-color);
 }
