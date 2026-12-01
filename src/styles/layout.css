@@ -44,6 +44,11 @@
 /* .layout-section-flush removes the vertical padding (full width images,       */
 /* sections whose content has its own padding).                                 */
 /*                                                                              */
+/* Width: .layout-full-width on a section, a hero or any ancestor (for example  */
+/* <main>) lets the content containers inside it use the full width of the      */
+/* page, keeping the page margin. For applications whose pages use the full     */
+/* width (tools), with .header-full-width and .footer-full-width.               */
+/*                                                                              */
 /* The layout has no interactive states. The scale is the same in the           */
 /* Kansalliskirjasto and Melinda styles; the section colours come from style    */
 /* tokens: --style-color-primary(-20), --style-color-neutral-20,                */
@@ -111,6 +116,11 @@
   margin-inline: auto;
   padding-inline: var(--layout-page-margin);
   container: layout / inline-size;
+}
+
+.layout-full-width .layout-container,
+.layout-container.layout-full-width {
+  max-width: none;
 }
 
 
