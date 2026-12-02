@@ -44,7 +44,7 @@
   color: var(--style-icon-color, var(--style-color-primary));
 }
 
-.snackbar-icon span.material-icons {
+.snackbar-icon :is(span.material-icons, i, svg) {
   font-size: var(--font-size-icon-extra-large);
   align-items: center;
 }
@@ -95,7 +95,7 @@
   letter-spacing: 1px;
 }
 
-.snackbar-close span.material-icons {
+.snackbar-close :is(span.material-icons, i, svg) {
   font-size: var(--font-size-icon-small);
   padding-left: 4px;
 }

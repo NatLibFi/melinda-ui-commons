@@ -8,7 +8,7 @@
 //     <h3 class="accordion-title">
 //       <button type="button" id="faqAccordion" class="accordion-heading"
 //               aria-expanded="false" aria-controls="faqAccordion-content">
-//         <span class="accordion-heading-icon" aria-hidden="true"><span class="material-icons"></span></span>
+//         <span class="accordion-heading-icon" aria-hidden="true"><span></span></span>
 //         <span class="accordion-heading-text">Heading</span>
 //       </button>
 //     </h3>

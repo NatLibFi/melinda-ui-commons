@@ -44,7 +44,7 @@
 
       &:hover {
 
-        span.material-icons {
+        span {
           color: var(--style-color-primary);
         }
 
@@ -54,15 +54,16 @@
 
         background-color: var(--style-color-primary);
 
-        span.material-icons {
+        span {
           color: var(--style-color-on-primary);
         }
       }
 
       span:before {
         /* show icon arrow down for opening dropdown */
-        content: 'expand_more';
-        font-size: var(--font-size-icon-large);
+        font: var(--fa-font-light);
+        font-size: var(--icon-size-m);
+        content: '\f078';
       }
 
     }
@@ -89,8 +90,9 @@
 
         span:before {
           /* show icon arrow up for closing dropdown */
-          content: 'expand_less';
-          font-size: var(--font-size-icon-large);
+          font: var(--fa-font-light);
+          font-size: var(--icon-size-m);
+          content: '\f077';
         }
       }
 
@@ -99,13 +101,14 @@
 
         span:before {
           /* show close icon instead of toggle icons */
-          content: 'close';
-          font-size: var(--font-size-icon-medium);
+          font: var(--fa-font-regular);
+          font-size: var(--icon-size-s);
+          content: '\f00d';
         }
 
         &:hover {
 
-          span.material-icons {
+          span {
             color: var(--style-color-error);
           }
 
@@ -114,7 +117,7 @@
         &:active {
           background-color: var(--style-color-error);
 
-          span.material-icons {
+          span {
             color: var(--style-color-on-primary);
           }
         }

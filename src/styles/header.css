@@ -53,8 +53,12 @@
 /* the sides), as on kansalliskirjasto.fi: the logo and the menus line up with  */
 /* the page content (.layout-container, .hero).                                 */
 /*   .site-header.header-full-width   content the full width of the page with   */
-/*                                    24 px padding, for applications whose     */
-/*                                    pages use the full width (tools)          */
+/*                                    the page margin (--layout-page-margin,    */
+/*                                    40 px, 16 px on small screens) on the     */
+/*                                    sides, for applications whose pages use   */
+/*                                    the full width (tools). The logo lines up */
+/*                                    with .layout-full-width content and with  */
+/*                                    .site-footer.footer-full-width            */
 /*                                                                              */
 /* Mobile (p.58): the header is a size container; under 48 rem the link bar is  */
 /* 36 px with Link S, the menu bar 56 px with 8 / 16 px padding and a 40 px     */
@@ -88,7 +92,7 @@
 }
 
 .site-header.header-full-width {
-  --header-padding-inline: var(--spacing-24);
+  --header-padding-inline: var(--layout-page-margin, var(--spacing-40));
 }
 
 .header-menu-links,
@@ -250,10 +254,15 @@
   color: var(--menu-link-color);
 }
 
-/* Alert banner in the header area, under the menu bars */
+/* Alert banner in the header area, under the menu bars. The banner has the     */
+/* side padding of the bars, so its icon lines up with the logo                 */
 .header-alert {
   display: flex;
   flex-direction: column;
+
+  & .status-banner {
+    padding-inline: var(--header-padding-inline);
+  }
 }
 
 

@@ -1,5 +1,18 @@
 //****************************************************************************//
 //                                                                            //
+// DEPRECATED                                                                 //
+//                                                                            //
+// The script of the old login page (loginpage.hbs, loginpage.css). It shows  //
+// the tab contents with display: flex, which lays out the instruction        //
+// accordions of the Login page template in a row: do not use it with the     //
+// template. Use panelTabs.js, accordion.js and form.js                       //
+// (addPasswordVisibilityEventListeners) in the application instead, as the   //
+// Login page template of melinda-ui-design does. See "Deprecated             //
+// stylesheets" in the README. Removed with loginpage.css in the next major   //
+// version.                                                                   //
+//                                                                            //
+//****************************************************************************//
+//                                                                            //
 // Functions for loginpage UI elements                                        //
 //                                                                            //
 //****************************************************************************//

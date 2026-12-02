@@ -304,15 +304,14 @@ function updateFilterTags(state, checkedFilters) {
   tags.replaceChildren(...checkedFilters.map(input => {
     const item = document.createElement('li');
     const button = document.createElement('button');
-    const icon = document.createElement('span');
+    const icon = document.createElement('i');
     const hiddenText = document.createElement('span');
 
     button.type = 'button';
     button.className = 'tag-wrapper filter';
     button.dataset.filterId = filterId(input);
-    icon.className = 'material-icons icon-close';
+    icon.className = 'fa-regular fa-xmark icon-close';
     icon.setAttribute('aria-hidden', 'true');
-    icon.textContent = 'close';
     hiddenText.className = 'visually-hidden';
     hiddenText.textContent = removeText;
     button.append(filterLabel(input), icon, hiddenText);

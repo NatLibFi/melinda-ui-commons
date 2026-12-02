@@ -8,6 +8,7 @@
 /*                                                                              */
 /*   Size          Classes            Icon            Space icon - text         */
 /*   M (default)   .link .icon-link   M 20 px Light   16 px                     */
+/*                                    (Melinda style: Regular)                   */
 /*   L             .link-l .icon-link L 24 px Light   24 px (Blue 100)          */
 /*   S             .link-s .icon-link S 16 px Regular  8 px                     */
 /*                                                                              */
@@ -21,8 +22,10 @@
 /* (Week 16 >) and a link can have two icons (Share page v). A small trailing   */
 /* chevron that opens or closes content gets .icon-link-indicator (XS 14 px,    */
 /* Regular). For external icon links put the link-external-icon and the hidden  */
-/* text inside .icon-link-text. A control that shows or hides content is a      */
-/* <button class="link icon-link" aria-expanded="false">.                       */
+/* text inside .icon-link-text. A control that shows or hides content, or any  */
+/* other action on the page, is a <button class="link icon-link">, with        */
+/* aria-expanded="false" when it shows or hides content. The commons button    */
+/* styles are reset for it, also when it is disabled.                          */
 /*                                                                              */
 /*   Group         .icon-link-group: stacked icon links, 16 px apart            */
 /*                                                                              */
@@ -86,6 +89,14 @@
   text-align: center;
 }
 
+/* M icons: Light in the Kansalliskirjasto style, Regular in the Melinda style  */
+/* (--style-icon-link-m-weight). Write fa-light in the markup: the weight comes */
+/* from the style, so the same markup works in both styles. This needs Font     */
+/* Awesome as web fonts; with an SVG kit write fa-regular for the Melinda style */
+.link.icon-link .icon-link-icon.fa-light {
+  font-weight: var(--style-icon-link-m-weight, 300);
+}
+
 /* Trailing chevron that shows or hides content: XS, Regular */
 .icon-link .icon-link-indicator {
   --icon-link-icon-size: var(--icon-size-xs);
@@ -124,6 +135,24 @@ button.icon-link:is(:hover, :active) {
   text-align: left;
 }
 
+button.icon-link[hidden] {
+  display: none;
+}
+
 button.icon-link:active:not(:focus-visible) {
   outline: none;
+}
+
+/* Disabled (button.css greys out disabled buttons): grey text, no underline,  */
+/* for example Poista valinta when nothing is selected. Links themselves have  */
+/* no disabled state (link.css)                                                */
+button.icon-link:disabled {
+  border: 0;
+  background: none;
+  color: var(--style-color-neutral-100);
+  cursor: default;
+
+  & .icon-link-text {
+    text-decoration-line: none;
+  }
 }

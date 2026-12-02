@@ -49,7 +49,8 @@
         &.icon-expand {
 
           span:before {
-            content: 'expand_more';
+            font: var(--fa-font-light);
+            content: '\f078';
           }
 
         }
@@ -69,7 +70,7 @@
           &.icon-expand {
 
             span:before {
-              content: 'expand_less';
+              content: '\f077';
             }
 
           }
@@ -84,7 +85,7 @@
           &.icon-expand {
 
             span:before {
-              content: 'push_pin';
+              content: '\f08d';
             }
 
           }

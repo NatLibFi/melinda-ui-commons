@@ -64,8 +64,10 @@
 /* 48 px on the sides), as on kansalliskirjasto.fi: the footer lines up with    */
 /* the header (header.css) and the page content.                                */
 /*   .site-footer.footer-full-width   content the full width of the page with   */
-/*                                    48 px padding, for applications whose     */
-/*                                    pages use the full width (tools)          */
+/*                                    the page margin (--layout-page-margin,    */
+/*                                    40 px) on the sides, for applications     */
+/*                                    whose pages use the full width (tools).   */
+/*                                    Lines up with .header-full-width          */
 /*                                                                              */
 /* Layout: the footer is a size container.                                      */
 /*   Desktop (from 56 rem)  four columns aligned to the top, padding 48 px,     */
@@ -106,7 +108,7 @@
 }
 
 .site-footer.footer-full-width {
-  --footer-padding-inline: var(--spacing-48);
+  --footer-padding-inline: var(--layout-page-margin, var(--spacing-40));
 }
 
 

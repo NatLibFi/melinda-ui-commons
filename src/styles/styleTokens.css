@@ -151,6 +151,9 @@
 
   /* ICONS: default icon colour (icon.css), Melinda dark blue like the headings */
   --style-color-icon: var(--color-melinda-darkblue);
+  /* Medium icon links (iconLink.css) have Regular icons in the Melinda style:  */
+  /* Light looks too thin next to the semibold link text in the applications    */
+  --style-icon-link-m-weight: 400;
 
   /* HIGHLIGHT: flash effect on an element that needs attention */
   --style-color-highlight: var(--color-functional-yellow);
@@ -208,6 +211,8 @@
 
   /* ICONS: Blue 100 icons (style guide p.19) */
   --style-color-icon: var(--color-blue-100);
+  /* Medium icon links: Light icons (style guide p.16) */
+  --style-icon-link-m-weight: 300;
 
   /* HIGHLIGHT: highlighted cell colour Blue 40 (style guide p.48), 4 px radius */
   --style-color-highlight: var(--color-blue-40);

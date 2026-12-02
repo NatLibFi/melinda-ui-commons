@@ -35,7 +35,7 @@
   border-style: solid;
   border-color: transparent;
 
-  span {
+  :is(span, i, svg) {
     font-size: var(--font-size-icon-small);
     padding-right: 8px;
 
@@ -64,7 +64,7 @@
     outline-width: 2px;
     outline-style: solid;
 
-    span {
+    :is(span, i, svg) {
 
       &.icon-close {
         color: var(--style-color-on-primary);
@@ -101,7 +101,7 @@
 
   &.filter {
 
-    span {
+    :is(span, i, svg) {
       font-size: var(--font-size-icon-small);
       padding-right: 8px;
 
@@ -125,7 +125,7 @@
     &:hover,
     &:focus {
 
-      span {
+      :is(span, i, svg) {
 
         &.icon-close {
           color: var(--style-color-on-primary);
@@ -139,7 +139,7 @@
 
   &.success {
 
-    span {
+    :is(span, i, svg) {
       font-size: var(--font-size-icon-small);
       padding-right: 8px;
 

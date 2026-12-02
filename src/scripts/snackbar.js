@@ -42,7 +42,7 @@ import {eventHandled} from './uiUtils.js';
 const snackbarTemplate = `
   <div id="snackbar" class="snackbar-container">
     <div class="snackbar-icon">
-      <span class="material-icons">error_outline</span>
+      <i class="fa-light fa-circle-info" aria-hidden="true"></i>
     </div>
     <div class="snackbar-text"></div>
     <div class="snackbar-link"></div>
@@ -50,7 +50,7 @@ const snackbarTemplate = `
       <div class="snackbar-close-text">
         Sulje
       </div>
-      <span class="material-icons snackbar-close-icon">close</span>
+      <i class="fa-regular fa-xmark snackbar-close-icon" aria-hidden="true"></i>
     </div>
   </div>
 `;
@@ -146,30 +146,31 @@ function createSnackbar(snackbarContent, snackbarTemplate) {
       // colours are style tokens (styleTokens.css), so they follow the selected style
       let backgroundColor = 'var(--style-color-message-info-background)';
       let iconColor = 'var(--style-color-message-info-icon)';
-      let icon = 'error_outline';
+      let icon = 'fa-circle-info';
 
 
       if (style === 'success') {
         backgroundColor = 'var(--style-color-message-success-background)';
         iconColor = 'var(--style-color-message-success-icon)';
-        icon = 'check_circle_outline';
+        icon = 'fa-circle-check';
       }
 
       if (style === 'alert') {
         backgroundColor = 'var(--style-color-message-alert-background)';
         iconColor = 'var(--style-color-message-alert-icon)';
-        icon = 'warning_amber';
+        icon = 'fa-triangle-exclamation';
       }
 
       if (style === 'error') {
         backgroundColor = 'var(--style-color-message-error-background)';
         iconColor = 'var(--style-color-message-error-icon)';
-        icon = 'report_gmailerrorred';
+        icon = 'fa-circle-exclamation';
       }
 
       snackbarElement.style.setProperty(`--style-background-color`, backgroundColor);
       snackbarElement.style.setProperty(`--style-icon-color`, iconColor);
-      snackbarElement.querySelector(`.snackbar-icon .material-icons`).innerHTML = icon;
+      // Font Awesome Light icon of the message style
+      snackbarElement.querySelector('.snackbar-icon i').className = `fa-light ${icon}`;
 
     }
 

@@ -62,7 +62,10 @@
   padding: 0px;
 }
 
-.form-field-container.select .input-wrapper span.material-icons {
+/* The arrow: an empty <span aria-hidden="true"></span> after the select, the  */
+/* icon is drawn here with Font Awesome (chevron down, Light; up while pressed). */
+/* Older markup <span class="material-icons"></span> works the same.            */
+.form-field-container.select .input-wrapper span {
   font-size: var(--font-size-icon-large);
 }
 
@@ -74,11 +77,13 @@
 }
 
 .form-field-container.select .input-wrapper span:before {
-  content: 'expand_more';
+  font: var(--fa-font-light);
+  font-size: var(--icon-size-m);
+  content: '\f078';
 }
 
 .form-field-container.select .input-wrapper:active span:before {
-  content: 'expand_less';
+  content: '\f077';
 }
 
 /* ---------------------------------------------------------------------------- */
@@ -97,8 +102,13 @@
   padding: 0px;
 }
 
-.form-field-container.select.small .input-wrapper span.material-icons {
+.form-field-container.select.small .input-wrapper span {
   font-size: var(--font-size-icon-small);
+}
+
+.form-field-container.select.small .input-wrapper span:before {
+  font: var(--fa-font-regular);
+  font-size: var(--icon-size-s);
 }
 
 .form-field-container.select.small .input-wrapper span:before,

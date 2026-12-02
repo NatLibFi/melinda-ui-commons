@@ -52,7 +52,11 @@
 /* VIEWPORT                                                                     */
 /* ---------------------------------------------------------------------------- */
 
+/* A 100vh scroll container for the whole page. Positioned, so that absolutely */
+/* positioned content inside it (.visually-hidden) stays inside it and does not */
+/* make the window scroll too (a white area after the footer)                  */
 .viewport-full {
+  position: relative;
   height: 100vh;
   width: 100vw;
   overflow-x: hidden;

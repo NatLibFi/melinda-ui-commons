@@ -9,7 +9,7 @@
 /*       <button type="button" id="x" class="accordion-heading"                 */
 /*               aria-expanded="false" aria-controls="x-content">               */
 /*         <span class="accordion-heading-icon" aria-hidden="true">             */
-/*           <span class="material-icons"></span></span>                        */
+/*           <span></span></span>                                               */
 /*         <span class="accordion-heading-text">Heading</span>                  */
 /*       </button>                                                              */
 /*     </h3>                                                                    */
@@ -51,7 +51,9 @@
   padding-right: 24px;
 }
 
-.accordion .accordion-heading .accordion-heading-icon span.material-icons {
+/* The + and - icons are drawn with Font Awesome (Light) on the empty span     */
+/* (older markup: <span class="material-icons"></span>)                         */
+.accordion .accordion-heading .accordion-heading-icon span {
   display: flex;
   font-size: var(--font-size-icon-large)
 }
@@ -84,7 +86,9 @@
 
 /* accordion default icon is + when accordion can be opened */
 .accordion .accordion-heading .accordion-heading-icon span:before {
-  content: 'add';
+  font: var(--fa-font-light);
+  font-size: var(--icon-size-m);
+  content: '\2b';
 }
 
 /* accordion content is shown when expanded  */
@@ -109,7 +113,7 @@
 
 /* accordion icon is - when accordion can be closed */
 .accordion .accordion-heading.expanded .accordion-heading-icon span:before {
-  content: 'remove';
+  content: '\f068';
 }
 
 
@@ -156,7 +160,7 @@
 }
 
 .accordion .accordion-heading[aria-expanded="true"] .accordion-heading-icon span:before {
-  content: 'remove';
+  content: '\f068';
 }
 
 .accordion .accordion-title ~ .accordion-content {

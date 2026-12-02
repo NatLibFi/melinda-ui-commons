@@ -21,8 +21,12 @@
 /*   Social media  .social-media-links (footer channel links)                   */
 /*   Sharing       .share-widget, .share-link, .share-icon-<channel>            */
 /*                                                                              */
-/* The size and colour classes also work on Google Material icons               */
-/* (<span class="material-icons">) that are still used in the components.       */
+/* The commons components use Font Awesome only. Icons drawn by component CSS */
+/* (select and combobox arrows, accordion +/-, checkbox tick, password eye,     */
+/* toolbar) use the Font Awesome web font variables (font: var(--fa-font-light)) */
+/* so the application must load Font Awesome 6 Pro as web fonts (the CSS, or a  */
+/* kit set to Web Fonts). The size and colour classes still work on Google      */
+/* Material icons (<span class="material-icons">) in older application markup.  */
 /* Decorative icons get aria-hidden="true". Inside .inverse (dark background)   */
 /* icons and links are white.                                                   */
 /*                                                                              */

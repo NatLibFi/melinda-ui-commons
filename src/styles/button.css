@@ -40,12 +40,11 @@ button.material-icons {
   align-items: center;
 }
 
-button.icon-on-left .material-icons {
-  padding-right: 16px;
-}
-
-button.icon-on-right .material-icons {
-  padding-left: 16px;
+/* Space between the icon and the text: any icon (Font Awesome <i> or <svg>,  */
+/* Material icon <span>), also icons on both sides                            */
+button.icon-on-left,
+button.icon-on-right {
+  gap: 16px;
 }
 
 button.icon-on-right.icon-on-left {
@@ -73,12 +72,9 @@ button.small .material-icons {
   font-size: var(--font-size-icon-small);
 }
 
-button.small.icon-on-left .material-icons {
-  padding-right: 12px;
-}
-
-button.small.icon-on-right .material-icons {
-  padding-left: 12px;
+button.small.icon-on-left,
+button.small.icon-on-right {
+  gap: 12px;
 }
 
 button.small.icon-only {
@@ -337,7 +333,9 @@ button.inverse:disabled {
 }
 
 /* Select button has icon */
-/* Use with material-icons class, check icon and a <span> element: */
+/* A Font Awesome check before the text:                                        */
+/*   <i class="fa-regular fa-check select-button-icon" aria-hidden="true"></i>  */
+/* (older markup: <span class="material-icons select-button-icon">check</span>) */
 .select-button-icon {
   font-size: var(--font-size-icon-small);
   padding-right: 5px;
@@ -356,7 +354,7 @@ button.inverse:disabled {
 }
 
 /* When the select button is unselected, the icon is hidden */
-.select-button-container button:not(.select-button-selected) span.select-button-icon {
+.select-button-container button:not(.select-button-selected) .select-button-icon {
   display: none;
 }
 

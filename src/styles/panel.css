@@ -91,6 +91,9 @@
         font-family: var(--font-family-headline);
         font-size: var(--font-size-headline-large);
         font-weight: var(--font-weight-headline);
+        /* Also for <h1 class="panel-header">: no heading margins or line height */
+        margin: 0;
+        line-height: inherit;
         padding-bottom: 24px;
         padding-left: 64px;
         padding-top: 24px;

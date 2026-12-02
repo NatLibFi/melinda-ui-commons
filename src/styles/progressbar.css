@@ -2,10 +2,18 @@
 /* Styles for progress bar component                                            */
 /* ---------------------------------------------------------------------------- */
 
+/* The idle strip (no progress) keeps the 10 px space of the bar. It is          */
+/* transparent by default; give it the colour of the area under it with          */
+/* --progress-bar-idle-color (or .grey-20), for example on a coloured band:      */
+/*                                                                              */
+/*   .search-band { --progress-bar-idle-color: var(--style-color-primary-20); } */
+/*   <div class="progress-bar-inactive"></div>                                  */
+
 .progress-bar-inactive {
   width: 100%;
   margin: 0;
   padding-bottom: 10px;
+  background-color: var(--progress-bar-idle-color, transparent);
 }
 
 .progress-bar-inactive.grey-20 {

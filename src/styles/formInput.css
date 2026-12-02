@@ -57,12 +57,22 @@
   padding-right: 16px;
 }
 
-.form-field-container .input-wrapper span:has(+input) {
+.form-field-container .input-wrapper :is(span, i, svg):has(+input) {
   padding-right: 12px;
 }
 
+/* Icons in the field: Font Awesome <i class="fa-light fa-lock" aria-hidden="true"> */
+/* (M Light 20 px, S Regular 16 px). Material icon spans still work.             */
 .form-field-container .input-wrapper span.material-icons {
   font-size: var(--font-size-icon-medium);
+}
+
+.form-field-container .input-wrapper :is(i, svg)[class*="fa-"] {
+  flex: none;
+  width: 1.25em;
+  color: var(--style-color-primary);
+  font-size: var(--icon-size-m);
+  text-align: center;
 }
 
 .form-field-container .input-wrapper button {
@@ -115,11 +125,15 @@
   font-size: var(--font-size-icon-small);
 }
 
+.form-field-container.small .input-wrapper :is(i, svg)[class*="fa-"] {
+  font-size: var(--icon-size-s);
+}
+
 .form-field-container.small .input-wrapper>:not(button):last-child {
   padding-right: 12px; 
 }
 
-.form-field-container.small .input-wrapper span:has(+input) {
+.form-field-container.small .input-wrapper :is(span, i, svg):has(+input) {
   padding-right: 8px;
 }
 
@@ -176,7 +190,7 @@
 /* ---------------------------------------------------------------------------- */
 /* Input wrappers button has active style when clicked */
 
-.input-wrapper button.icon-only:hover span.material-icons {
+.input-wrapper button.icon-only:hover :is(span, i, svg) {
   cursor: pointer;
   color: var(--style-color-error);
 }
@@ -186,7 +200,7 @@
   background-color: var(--style-color-error);
 }
 
-.input-wrapper button.icon-only:active span.material-icons {
+.input-wrapper button.icon-only:active :is(span, i, svg) {
   color: var(--style-color-on-primary);
 }
 
@@ -213,7 +227,7 @@
   background-color: var(--style-color-neutral-20);
 }
 
-.form-field-container[disabled=true] .input-wrapper span {
+.form-field-container[disabled=true] .input-wrapper :is(span, i, svg) {
   color: var(--style-color-primary-80);
 }
 
@@ -243,7 +257,7 @@
   outline-style: solid;
 }
 
-.form-field-container.success .input-wrapper>span.material-icons:last-child {
+.form-field-container.success .input-wrapper>:is(span.material-icons, i, svg):last-child {
   color: var(--style-color-success);
 }
 
@@ -256,7 +270,7 @@
   outline-style: solid;
 }
 
-.form-field-container.error .input-wrapper>span.material-icons:last-child {
+.form-field-container.error .input-wrapper>:is(span.material-icons, i, svg):last-child {
   color: var(--style-color-error);
 }
 

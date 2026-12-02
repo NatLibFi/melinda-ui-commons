@@ -11,7 +11,8 @@
 /* Styles for 404 page                                                          */
 /* ---------------------------------------------------------------------------- */
 
-#root {
+/* Only the 404 page: #root is the page root of every application */
+#root:has(> #pageNotFound) {
   display: flex;
   flex-direction: column;
   flex-grow: 1;

@@ -82,8 +82,15 @@
   border-radius: 3px;
 }
 
+/* The tick: Font Awesome check, Regular, on the empty <span aria-hidden="true"> */
+/* after the input (older markup: <span class="material-icons">)               */
 .form-field-container.checkbox .input-wrapper>input[type="checkbox"]:checked+span:before {
-  content: 'check';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--fa-font-regular);
+  font-size: var(--icon-size-s);
+  content: '\f00c';
   position: absolute;
   background-color: var(--style-color-link);
   height: 24px;
@@ -135,8 +142,8 @@
   width: 20px;
 }
 
-.form-field-container.checkbox.small .input-wrapper span.material-icons {
-  font-size: var(--font-size-icon-small);
+.form-field-container.checkbox.small .input-wrapper>input[type="checkbox"]:checked+span:before {
+  font-size: var(--icon-size-xs);
 }
 
 .form-field-container.checkbox.small .input-wrapper>:not(button):last-child {

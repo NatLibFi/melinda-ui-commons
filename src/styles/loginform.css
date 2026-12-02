@@ -27,9 +27,12 @@
 /*   Header         Headline M in Primary (form.css), 40 px above the fields    */
 /*   Fields         full width, 32 px apart (form.css)                          */
 /*   Password       #passwordVisibilityButton in the input wrapper: an icon     */
-/*   visibility     button without a background, the icon (Material Icons)      */
-/*                  "visibility_off", with .visibility-on "visibility".         */
-/*                  Hover: Primary background, icon in On primary               */
+/*   visibility     button without a background, the icon (Font Awesome Light,  */
+/*                  drawn by CSS on the empty span) eye-slash, with             */
+/*                  .visibility-on eye.                                         */
+/*                  Hover: Primary background, icon in On primary.              */
+/*                  A toggle: aria-label "Näytä salasana" stays, form.js sets   */
+/*                  aria-pressed="true" while the password is shown             */
 /*   Submit         primary button in the footer, 40 px under the fields        */
 /*                                                                              */
 /* The colours are --style-* tokens, so the form follows the selected style.    */
@@ -64,14 +67,16 @@
       pointer-events: none;
 
       &:after {
-        content: 'visibility_off';
+        font: var(--fa-font-light);
+        font-size: var(--icon-size-m);
+        content: '\f070';
       }
     }
 
     &.visibility-on {
 
       span:after {
-        content: 'visibility';
+        content: '\f06e';
       }
 
     }
