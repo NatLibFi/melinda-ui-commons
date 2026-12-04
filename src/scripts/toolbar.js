@@ -1,6 +1,18 @@
 /*****************************************************************************/
 /* TOOLBAR ACTIONS                                                           */
 /*****************************************************************************/
+/*                                                                           */
+/* An action (.toolbar-action, a <button> or a <div>) opens the dropdown     */
+/* with the same id ending in 'Dropdown' instead of 'Action'                 */
+/* (searchAction -> searchDropdown). An action without a dropdown is an      */
+/* instant action: the toolbar leaves it alone and the application handles   */
+/* its click.                                                                */
+/*                                                                           */
+/* The script sets aria-expanded and aria-controls on the actions and        */
+/* aria-pressed on the pin buttons. A dropdown closed with its Sulje button  */
+/* or Escape returns the focus to its action.                                */
+/*                                                                           */
+/*****************************************************************************/
 
 import {eventHandled} from './uiUtils.js';
 
@@ -14,16 +26,16 @@ export function addToolbarEventListeners(addDropdownOpenedEventListeners) {
   const dropdownCloseButtons = getAllDropdownCloseButtons();
 
   toolbarActions.forEach(action => {
-    addToolbarActionEventListener(action)
-  })
+    addToolbarActionEventListener(action);
+  });
 
   dropdownPinButtons.forEach(button => {
     addDropdownPinButtonEventListener(button);
-  })
+  });
 
   dropdownCloseButtons.forEach(button => {
     addDropdownCloseButtonEventListener(button);
-  })
+  });
 
   if (addDropdownOpenedEventListeners) {
     // implement event listener for dropdownOpened events in your application:
@@ -45,6 +57,7 @@ export function getAllToolbarDropdowns() {
 }
 
 
+// Closes the dropdowns that are not pinned, for example after the action in a dropdown is done
 export function refreshToolbar() {
   hideUnpinnedDropdowns();
 }
@@ -56,19 +69,41 @@ export function refreshToolbar() {
 function addToolbarActionEventListener(action) {
   const dropdown = getRelatedDropdown(action);
 
+  // Instant action: no dropdown to open
+  if (!dropdown) {
+    return;
+  }
+
+  action.setAttribute('aria-expanded', 'false');
+  action.setAttribute('aria-controls', dropdown.id);
+
   action.addEventListener('click', event => {
     eventHandled(event);
+
+    if (action.disabled || action.hasAttribute('disabled')) {
+      return;
+    }
 
     const dropdownOpenedEvent = new CustomEvent('dropdownOpened');
 
     isVisible(dropdown)
       ? (hideUnpinnedDropdowns(), hideToolbarDropdown(dropdown))
       : (hideUnpinnedDropdowns(), showToolbarDropdown(dropdown), dropdown.dispatchEvent(dropdownOpenedEvent));
-  })
+  });
 
+  // A <div> action works with the keyboard too
+  if (action.tagName !== 'BUTTON') {
+    action.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        eventHandled(event);
+        action.click();
+      }
+    });
+  }
 }
 
 function addDropdownPinButtonEventListener(button) {
+  button.setAttribute('aria-pressed', 'false');
 
   button.addEventListener('click', event => {
     event.preventDefault();
@@ -78,7 +113,7 @@ function addDropdownPinButtonEventListener(button) {
 
     isPinned(action)
       ? (unpinAllToolbarDropdowns())
-      : (hideAllToolbarDropdowns(), unpinAllToolbarDropdowns(), showToolbarDropdown(dropdown), pinToolbarDropdown(action, dropdown))
+      : (hideAllToolbarDropdowns(), unpinAllToolbarDropdowns(), showToolbarDropdown(dropdown), pinToolbarDropdown(action, dropdown));
   });
 
 }
@@ -88,7 +123,10 @@ function addDropdownCloseButtonEventListener(button) {
 
   button.addEventListener('click', event => {
     event.preventDefault();
+
+    const dropdown = button.closest('.toolbar-dropdown');
     hideUnpinnedDropdowns();
+    focusAction(dropdown);
   });
 
 }
@@ -97,23 +135,24 @@ function addDropdownCloseButtonEventListener(button) {
 function addDismissDropdropwnEventListeners() {
 
   window.addEventListener('keydown', event => {
-    const toolbarDropdowns = getAllToolbarDropdowns();
+    if (event.code !== 'Escape') {
+      return;
+    }
 
-    toolbarDropdowns.forEach(dropdown => {
-      if (isVisible(dropdown) && event.code === 'Escape') {
-        eventHandled(event);
-        hideUnpinnedDropdowns();
-      }
-    });
+    const openDropdown = [...getAllToolbarDropdowns()].find(dropdown => isVisible(dropdown) && !isPinned(getRelatedAction(dropdown)));
+
+    if (openDropdown) {
+      eventHandled(event);
+      hideUnpinnedDropdowns();
+      focusAction(openDropdown);
+    }
   });
 
   window.addEventListener('click', event => {
-    const toolbar = document.querySelector('.toolbar');
-
-    if (!toolbar.contains(event.target)) {
+    if (!event.target.closest('.toolbar')) {
       hideUnpinnedDropdowns();
     }
-  })
+  });
 }
 
 
@@ -122,30 +161,41 @@ function addDismissDropdropwnEventListeners() {
 
 
 function getRelatedDropdown(action) {
-  const actionId = action.id;
-  const dropdownId = actionId.replace('Action', 'Dropdown');
+  const dropdownId = action.id.replace('Action', 'Dropdown');
 
-  return document.getElementById(dropdownId);
+  return dropdownId === action.id ? null : document.getElementById(dropdownId);
 }
 
 
 function getRelatedAction(dropdown) {
-  const dropdownId = dropdown.id;
-  const actionId = dropdownId.replace('Dropdown', 'Action');
+  const actionId = dropdown.id.replace('Dropdown', 'Action');
 
   return document.getElementById(actionId);
 }
 
 
+// Actions that open a dropdown (instant actions are left out)
+function getAllDropdownActions() {
+  return [...getAllToolbarActions()].filter(action => getRelatedDropdown(action));
+}
+
+
+function focusAction(dropdown) {
+  const action = dropdown && getRelatedAction(dropdown);
+
+  if (action && !isVisible(dropdown)) {
+    action.focus();
+  }
+}
+
+
 function hideAllToolbarDropdowns() {
-  const allToolbarDropdowns = getAllToolbarDropdowns();
-  const allTooblbarActions = getAllToolbarActions();
-
-  allTooblbarActions.forEach(action => {
+  getAllDropdownActions().forEach(action => {
     action.classList.remove('expanded');
-  })
+    action.setAttribute('aria-expanded', 'false');
+  });
 
-  allToolbarDropdowns.forEach(dropdown => {
+  getAllToolbarDropdowns().forEach(dropdown => {
     dropdown.classList.remove('show');
   });
 
@@ -153,38 +203,34 @@ function hideAllToolbarDropdowns() {
 
 
 function unpinAllToolbarDropdowns() {
-  const allToolbarDropdowns = getAllToolbarDropdowns();
-  const allTooblbarActions = getAllToolbarActions();
-
-  allTooblbarActions.forEach(action => {
+  getAllDropdownActions().forEach(action => {
     action.classList.remove('pinned');
-  })
+  });
 
-  allToolbarDropdowns.forEach(dropdown => {
+  getAllToolbarDropdowns().forEach(dropdown => {
     dropdown.classList.remove('pin');
+  });
+
+  getAllDropdownPinButtons().forEach(button => {
+    button.setAttribute('aria-pressed', 'false');
   });
 }
 
 
 function hideUnpinnedDropdowns() {
-  const allTooblbarActions = getAllToolbarActions();
-
-  allTooblbarActions.forEach(action => {
-    const dropdown = getRelatedDropdown(action);
-
+  getAllDropdownActions().forEach(action => {
     if (isPinned(action)) {
       return;
     }
 
-    hideToolbarDropdown(dropdown);
-
-  })
+    hideToolbarDropdown(getRelatedDropdown(action));
+  });
 
 }
 
 
 function isPinned(action) {
-  return action.classList.contains('pinned');
+  return Boolean(action) && action.classList.contains('pinned');
 }
 
 
@@ -202,6 +248,7 @@ function hideToolbarDropdown(dropdown) {
 
   dropdown.classList.remove('show');
   action.classList.remove('expanded');
+  action.setAttribute('aria-expanded', 'false');
 }
 
 
@@ -210,12 +257,14 @@ function showToolbarDropdown(dropdown) {
 
   const action = getRelatedAction(dropdown);
   action.classList.add('expanded');
+  action.setAttribute('aria-expanded', 'true');
 }
 
 
 function pinToolbarDropdown(action, dropdown) {
   action.classList.add('pinned');
   dropdown.classList.add('pin');
+  dropdown.querySelector('.dropdown-pin')?.setAttribute('aria-pressed', 'true');
 }
 
 

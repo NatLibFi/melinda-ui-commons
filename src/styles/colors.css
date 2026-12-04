@@ -13,6 +13,28 @@
     --color-melinda-green-custom: #248f4d;
     --color-melinda-lightblue-custom: #28a4cf;
 
+    /* MELINDA COLOR SCALES */
+    /*  - tints of the Melinda brand colours: 100 is the brand colour, */
+    /*    each step 20% lighter (mixed with white) */
+    /*  - Melinda style only, not part of the Kansalliskirjasto style guide */
+    --color-melinda-green-100: #0DB14B;
+    --color-melinda-green-80: #3EC16F;
+    --color-melinda-green-60: #6ED093;
+    --color-melinda-green-40: #9FE0B7;
+    --color-melinda-green-20: #CFEFDB;
+
+    --color-melinda-lightblue-100: #00B3F0;
+    --color-melinda-lightblue-80: #33C2F3;
+    --color-melinda-lightblue-60: #66D2F6;
+    --color-melinda-lightblue-40: #99E1F9;
+    --color-melinda-lightblue-20: #CCF0FC;
+
+    --color-melinda-darkblue-100: #00224F;
+    --color-melinda-darkblue-80: #334E72;
+    --color-melinda-darkblue-60: #667B96;
+    --color-melinda-darkblue-40: #99A7B9;
+    --color-melinda-darkblue-20: #CCD3DC;
+
     /* PRIMARY COLORS */
     /*  - blue: primary text colour, main brand colour */
     /*  - white: secondary text and link colour, primary background colour */
@@ -80,5 +102,17 @@
     --color-teal-60: #A2D4E0;
     --color-teal-40: #D3ECF2;
     --color-teal-20: #E6F7FA;
+
+    /* SOCIAL MEDIA BRAND COLORS */
+    /*  - sharing widget icons use the brand colours of the channels (style guide p.20) */
+    /*  - some do not pass contrast requirements, allowed because a visible text label follows */
+    --color-brand-facebook: #1877F2;
+    --color-brand-twitter: #1DA1F2;
+    --color-brand-linkedin: #0A66C2;
+    --color-brand-youtube: #FF0000;
+    --color-brand-instagram: #E4405F;
+    --color-brand-pinterest: #E60023;
+    --color-brand-whatsapp: #25D366;
+    --color-brand-reddit: #FF4500;
 
 }

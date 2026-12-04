@@ -5,22 +5,22 @@
 <!-- This is the default editor row. Work in progress... Currently onclick etc should be implemented in the app code... -->
 <!-- By default, this block is hidden (display none (vs flex). I make it visible only when there's an editable record. -->
 <div id="editorButtons" style="display: none; width: 100%;">
-    <button id="addNewRowAbove" class="alternate-blue tooltip" tooltip-text="Lisää kenttä aktiivisen kentän yläpuolelle">
-        <span class="material-symbols-outlined">add_row_above</span> Lisää kenttä ylle
+    <button id="addNewRowAbove" class="alternate-blue icon-on-left tooltip" tooltip-text="Lisää kenttä aktiivisen kentän yläpuolelle">
+        <i class="fa-regular fa-arrow-up-to-line" aria-hidden="true"></i>Lisää kenttä ylle
     </button>
-    <button id="addNewRowBelow" class="alternate-blue tooltip" tooltip-text="Lisää kenttä aktiivisen kentän alapuolelle">
-        <span class="material-symbols-outlined">add_row_below</span> Lisää kenttä alle
+    <button id="addNewRowBelow" class="alternate-blue icon-on-left tooltip" tooltip-text="Lisää kenttä aktiivisen kentän alapuolelle">
+        <i class="fa-regular fa-arrow-down-to-line" aria-hidden="true"></i>Lisää kenttä alle
     </button>
-    <button id="removeActiveRow" class="alternate-blue tooltip" tooltip-text="Poista aktiivinen kenttä">
-        <span class="material-symbols-outlined">variable_remove</span> Poista aktiivinen kenttä
+    <button id="removeActiveRow" class="alternate-blue icon-on-left tooltip" tooltip-text="Poista aktiivinen kenttä">
+        <i class="fa-regular fa-trash-can" aria-hidden="true"></i>Poista aktiivinen kenttä
     </button>
-    <button class="alternate-red" id="cancelEditButton" onclick="return cancelEdit(event)">
-        <span class="material-symbols-outlined">cancel</span> Sulje tallentamatta
+    <button class="alternate-red icon-on-left" id="cancelEditButton" onclick="return cancelEdit(event)">
+        <i class="fa-regular fa-xmark" aria-hidden="true"></i>Sulje tallentamatta
     </button>
-    <button id="validateEditButton" class="tooltip" onclick="return validateEditorRecord(event)" tooltip-text="Tee joukko paikallisia tarkistuksia">
-        <span class="material-symbols-outlined">search_check</span> Tarkista tietue
+    <button id="validateEditButton" class="icon-on-left tooltip" onclick="return validateEditorRecord(event)" tooltip-text="Tee joukko paikallisia tarkistuksia">
+        <i class="fa-regular fa-file-magnifying-glass" aria-hidden="true"></i>Tarkista tietue
     </button>
-    <button id="saveEditButton" class="tooltip" onclick="return saveEditorRecord(event)" tooltip-text="Tarkista tietue palvelimella ja tallenna se">
-        <span class="material-symbols-outlined">deployed_code_update</span> Tallenna
+    <button id="saveEditButton" class="icon-on-left tooltip" onclick="return saveEditorRecord(event)" tooltip-text="Tarkista tietue palvelimella ja tallenna se">
+        <i class="fa-regular fa-floppy-disk" aria-hidden="true"></i>Tallenna
     </button>
 </div>

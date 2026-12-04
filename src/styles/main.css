@@ -1,14 +1,36 @@
 @import './fonts.css';
 @import './colors.css';
+@import './styleTokens.css';
+@import './spacing.css';
 @import './defaults.css';
+@import './typography.css';
+@import './icon.css';
 @import './generics.css';
+@import './link.css';
+@import './iconLink.css';
+@import './outlinedLink.css';
+@import './breadcrumb.css';
+@import './pagination.css';
+@import './carousel.css';
+@import './liftup.css';
+@import './listing.css';
+@import './linkList.css';
+@import './contactCard.css';
+@import './layout.css';
+@import './hero.css';
+@import './status.css';
+@import './table.css';
+@import './codeblock.css';
+@import './searchResults.css';
 @import './button.css';
 @import './form.css';
 @import './formLabel.css';
 @import './formInput.css';
 @import './formCheckbox.css';
 @import './formRadio.css';
+@import './formSwitch.css';
 @import './formTextarea.css';
+@import './slider.css';
 @import './formSelect.css';
 @import './formCombobox.css';
 @import './tag.css';
@@ -17,14 +39,22 @@
 @import './tools.css';
 @import './modal.css';
 @import './dialog.css';
-@import './navbar.css';
-@import './footer.css';
+@import './header.css';
+@import './menu.css';
+@import './navbar.css'; /* deprecated, see the README */
+@import './footer.css'; /* deprecated, see the README */
+@import './siteFooter.css';
+@import './page.css';
 @import './panel.css';
 @import './marc.css';
+@import './recordCard.css';
+@import './gradient.css';
+@import './image.css';
 @import './highlight.css';
 @import './progressbar.css';
 @import './snackbar.css';
 @import './toolbar.css';
-@import './homepage.css';
-@import './loginpage.css';
-@import './pageNotFound.css';
+@import './homepage.css'; /* deprecated, see the README */
+@import './loginform.css';
+@import './loginpage.css'; /* deprecated, see the README */
+@import './pageNotFound.css'; /* deprecated, see the README */

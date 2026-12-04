@@ -11,6 +11,10 @@ export function addPasswordVisibilityEventListeners(passwordFormField) {
   const passwordVisibilityButton = passwordFormField.querySelector('.input-wrapper button');
   const passwordInput = passwordFormField.querySelector('.input-wrapper input');
 
+  // A toggle button: its label (aria-label "Näytä salasana") stays the same,
+  // aria-pressed tells whether the password is shown
+  passwordVisibilityButton.setAttribute('aria-pressed', String(passwordInput.type !== 'password'));
+
   passwordVisibilityButton.addEventListener('click', event => {
     eventHandled(event);
     togglePasswordVisibility(passwordFormField);
@@ -45,6 +49,7 @@ export function showPassword(passwordFormField) {
 
   passwordInput.type = 'text'; // njsscan-ignore: node_password
   passwordVisibilityButton.classList.add('visibility-on');
+  passwordVisibilityButton.setAttribute('aria-pressed', 'true');
 }
 
 
@@ -54,6 +59,7 @@ export function hidePassword(passwordFormField) {
 
   passwordInput.type = 'password'; // njsscan-ignore: node_password
   passwordVisibilityButton.classList.remove('visibility-on');
+  passwordVisibilityButton.setAttribute('aria-pressed', 'false');
 }
 
 

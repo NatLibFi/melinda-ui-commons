@@ -3,7 +3,7 @@
   "field": {
     "tag": "500",
     "ind1": " ",
-    "error": "Incomplete field 500"
+    "error": "Kenttä 500 on keskeneräinen"
   },
   "only": false,
   "decorator": {

@@ -16,6 +16,17 @@ export function addTabsEventListeners(activateTab, panel = null) {
       selectTab(tab, panel);
       activateTab(tab); //implement this function in your application
     })
+
+    // Tabs with role="tab" tabindex="0" are opened with Enter and Space too
+    tab.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') {
+        return;
+      }
+
+      eventHandled(event)
+      selectTab(tab, panel);
+      activateTab(tab);
+    })
   })
 
 }
@@ -26,6 +37,10 @@ export function clearAllTabSelections(panel) {
 
   tabs.forEach(tab => {
     tab.classList.remove('current-tab');
+
+    if (tab.hasAttribute('aria-selected')) {
+      tab.setAttribute('aria-selected', 'false');
+    }
   })
 
 }
@@ -69,4 +84,8 @@ export function selectTab(tab, panel) {
 
   clearAllTabSelections(panel);
   tab.classList.add('current-tab');
+
+  if (tab.hasAttribute('aria-selected')) {
+    tab.setAttribute('aria-selected', 'true');
+  }
 }

@@ -27,8 +27,8 @@
         flex-direction: column;
         cursor: pointer;
         width: 100%;
-        color: var(--color-primary-blue);
-        background-color: var(--color-blue-40);
+        color: var(--style-color-primary);
+        background-color: var(--style-color-primary-40);
         font-family: var(--font-family-label);
         font-size: var(--font-size-label-medium);
         font-weight: var(--font-weight-label);
@@ -36,18 +36,18 @@
         align-items: center;
         text-align: center;
         padding: 16px;
-        border: 2px solid var(--color-primary-white);
+        border: 2px solid var(--style-color-on-primary);
 
         &.filler-tab {
           visibility: hidden;
         }
 
         &.current-tab {
-          background-color: var(--color-blue-20);
-          box-shadow: 0 2px 0 var(--color-primary-blue) inset;
+          background-color: var(--style-color-primary-20);
+          box-shadow: 0 2px 0 var(--style-color-primary) inset;
 
           &:hover {
-            box-shadow: 0 3px 0 var(--color-primary-blue) inset;
+            box-shadow: 0 3px 0 var(--style-color-primary) inset;
           }
 
           &:active {
@@ -56,15 +56,22 @@
         }
 
         &:hover {
-          box-shadow: 0 2px 0 var(--color-primary-blue) inset;
+          box-shadow: 0 2px 0 var(--style-color-primary) inset;
         }
 
         &:active {
           border-style: solid;
           border-width: 2px;
-          border-color: var(--color-primary-blue);
+          border-color: var(--style-color-primary);
           border-radius: 6px;
           box-shadow: none;
+        }
+
+        /* tabs are focusable (role="tab" tabindex="0", panelTabs.js) */
+        &:focus-visible {
+          border-radius: 6px;
+          outline: 2px solid var(--style-color-primary);
+          outline-offset: -2px;
         }
       }
 
@@ -75,15 +82,18 @@
       flex-direction: column;
       background-color: white;
       width: 100%;
-      box-shadow: 0 3px 8px 0.025em var(--color-grey-60), 0 3px 8px 0.025em var(--color-grey-60);
-      /* box-shadow: 0 3px 8px 0.025em var(--color-grey-60); */
+      box-shadow: 0 3px 8px 0.025em var(--style-color-neutral-60), 0 3px 8px 0.025em var(--style-color-neutral-60);
+      /* box-shadow: 0 3px 8px 0.025em var(--style-color-neutral-60); */
 
       .panel-header {
-        color: var(--color-primary-blue);
-        background-color: var(--color-blue-20);
+        color: var(--style-color-primary);
+        background-color: var(--style-color-primary-20);
         font-family: var(--font-family-headline);
         font-size: var(--font-size-headline-large);
         font-weight: var(--font-weight-headline);
+        /* Also for <h1 class="panel-header">: no heading margins or line height */
+        margin: 0;
+        line-height: inherit;
         padding-bottom: 24px;
         padding-left: 64px;
         padding-top: 24px;
@@ -100,7 +110,7 @@
       .panel-main-wrapper {
 
         .panel-content {
-          outline-color: var(--color-blue-100);
+          outline-color: var(--style-color-primary);
           outline-style: solid;
           outline-width: 2px;
           outline-offset: 1px;
@@ -112,14 +122,14 @@
 
               .row:hover {
                 cursor: pointer;
-                background-color: var(--color-blue-20);
+                background-color: var(--style-color-primary-20);
                 border-style: solid;
                 border-radius: 6px;
               }
 
               .row:active {
                 border-color: transparent;
-                outline-color: var(--color-blue-100);
+                outline-color: var(--style-color-primary);
                 outline-style: solid;
                 outline-width: 2px;
                 outline-offset: 1px;
@@ -131,5 +141,88 @@
       }
     }
 
+  }
+}
+
+/* One panel that fills its container, for example a column of the layout grid   */
+/* (layout.css): no padding around the panel, the panel is as wide as the column.  */
+.panels.panels-full-width {
+  padding: 0;
+
+  .panel-container {
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------------------- */
+/* Kansalliskirjasto style                                                      */
+/*  - panel: page liftup look (style guide p.36): white box without shadow,     */
+/*    Heading M headline, 24 px padding                                         */
+/*  - tabs: tabbed navigation M on a light background (style guide p.31):       */
+/*    current tab has the content colour and a 2 px Blue 100 top line,         */
+/*    other tabs are one shade darker, focus outline 2 px with 6 px radius      */
+
+/* Scoped: stops at a nested [data-style="melinda"] subtree, so a Melinda example inside */
+/* a Kansalliskirjasto page keeps the Melinda look. :scope keeps the specificity.       */
+@scope ([data-style="kansalliskirjasto"]) to ([data-style="melinda"]) {
+  :scope .panels {
+
+    .panel-container {
+
+      .panel-action-wrapper {
+        gap: 2px;
+        margin-bottom: 0px;
+
+        .panel-tab {
+          background-color: var(--style-color-primary-40);
+          border: none;
+          border-top: 2px solid transparent;
+
+          &.current-tab {
+            background-color: var(--style-color-background);
+            border-top-color: var(--style-color-primary);
+            box-shadow: none;
+
+            &:hover {
+              box-shadow: none;
+            }
+          }
+
+          &:hover {
+            border-top-color: var(--style-color-primary);
+            box-shadow: none;
+          }
+
+          &:active,
+          &:focus-visible {
+            border-top-color: transparent;
+            border-radius: 6px;
+            outline: 2px solid var(--style-color-primary);
+            outline-offset: -2px;
+          }
+        }
+      }
+
+      .panel-main-wrapper {
+        background-color: var(--style-color-background);
+        border: 1px solid var(--style-color-primary-40);
+        box-shadow: none;
+
+        .panel-header {
+          background-color: var(--style-color-background);
+          font-size: var(--font-size-headline-medium);
+          padding: 24px 24px 16px 24px;
+        }
+
+        .panel-content {
+          padding: 0px 24px 24px 24px;
+        }
+      }
+
+      /* current tab and the panel below it form one area */
+      &:has(.panel-action-wrapper) .panel-main-wrapper {
+        border-top: none;
+      }
+    }
   }
 }

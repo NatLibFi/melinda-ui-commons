@@ -44,25 +44,26 @@
 
       &:hover {
 
-        span.material-icons {
-          color: var(--color-primary-blue);
+        span {
+          color: var(--style-color-primary);
         }
 
       }
 
       &:active {
 
-        background-color: var(--color-primary-blue);
+        background-color: var(--style-color-primary);
 
-        span.material-icons {
-          color: var(--color-primary-white);
+        span {
+          color: var(--style-color-on-primary);
         }
       }
 
       span:before {
         /* show icon arrow down for opening dropdown */
-        content: 'expand_more';
-        font-size: var(--font-size-icon-large);
+        font: var(--fa-font-light);
+        font-size: var(--icon-size-m);
+        content: '\f078';
       }
 
     }
@@ -89,8 +90,9 @@
 
         span:before {
           /* show icon arrow up for closing dropdown */
-          content: 'expand_less';
-          font-size: var(--font-size-icon-large);
+          font: var(--fa-font-light);
+          font-size: var(--icon-size-m);
+          content: '\f077';
         }
       }
 
@@ -99,23 +101,24 @@
 
         span:before {
           /* show close icon instead of toggle icons */
-          content: 'close';
-          font-size: var(--font-size-icon-medium);
+          font: var(--fa-font-regular);
+          font-size: var(--icon-size-s);
+          content: '\f00d';
         }
 
         &:hover {
 
-          span.material-icons {
-            color: var(--color-red-100);
+          span {
+            color: var(--style-color-error);
           }
 
         }
 
         &:active {
-          background-color: var(--color-red-100);
+          background-color: var(--style-color-error);
 
-          span.material-icons {
-            color: var(--color-primary-white);
+          span {
+            color: var(--style-color-on-primary);
           }
         }
 
@@ -133,21 +136,21 @@
         overflow: auto;
         border-style: solid;
         border-width: 1px;
-        border-color: var(--color-blue-40);
+        border-color: var(--style-color-primary-40);
         margin-top: -12px;
         margin-left: 6px;
         margin-right: 6px;
         border-top: none;
-        box-shadow: 0px 3px 8px 0.025em var(--color-grey-40);
-        scrollbar-color: var(--color-blue-60) var(--color-primary-white);
+        box-shadow: 0px 3px 8px 0.025em var(--style-color-neutral-40);
+        scrollbar-color: var(--style-color-primary-60) var(--style-color-on-primary);
         scrollbar-width: thin;
-        background-color: var(--color-primary-white);
+        background-color: var(--style-color-background);
         width: 100%;
 
         .custom-option {
           display: flex;
           flex-direction: column;
-          color: var(--color-blue-100);
+          color: var(--style-color-primary);
           cursor: default;
 
           &.hidden {
@@ -156,13 +159,13 @@
 
           &[data-selected="true"] {
             /* special style for the one option that is currently selected */
-            background-color: var(--color-blue-40);
+            background-color: var(--style-color-primary-40);
           }
 
           &[data-value="undefined"] {
             /* special style for "no results" option */
             font-style: italic;
-            color: var(--color-blue-80);
+            color: var(--style-color-primary-80);
             pointer-events: none;
           }
 
@@ -191,10 +194,10 @@
 
           &:hover,
           /* hovering with mouse over options */
-          &:focus {
-            /* navigating with keyboard over options */
-            color: var(--color-primary-white);
-            background-color: var(--color-functional-blue);
+          &.active {
+            /* navigating with keyboard over options: the active option (aria-activedescendant of the input) */
+            color: var(--style-color-on-primary);
+            background-color: var(--style-color-link);
           }
 
         }
@@ -215,8 +218,9 @@
 
           .custom-option {
 
-            &:hover {
-              background-color: var(--color-blue-60);
+            &:hover,
+            &.active {
+              background-color: var(--style-color-primary-60);
             }
           }
         }

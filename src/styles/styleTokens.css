@@ -1,0 +1,258 @@
+/* ---------------------------------------------------------------------------- */
+/* Style tokens                                                                 */
+/* ---------------------------------------------------------------------------- */
+/*                                                                              */
+/* Every element can be rendered in two styles:                                 */
+/*   - melinda            Melinda service style (default)                       */
+/*   - kansalliskirjasto  Kansalliskirjasto.fi style guide 2021                 */
+/*                                                                              */
+/* Select the style with the data-style attribute, usually on <html>:           */
+/*   <html data-style="kansalliskirjasto">                                      */
+/* Without the attribute the Melinda style is used.                             */
+/* The attribute also works on any element, styling just that subtree.          */
+/*                                                                              */
+/* Component styles must use these --style-* tokens, not the fixed palette      */
+/* colours from colors.css. Palette colours are only used here, to give each    */
+/* token its value per style.                                                   */
+/* ---------------------------------------------------------------------------- */
+
+
+/* ---------------------------------------------------------------------------- */
+/* Tokens shared by both styles                                                 */
+/* Override in a style block below when a style needs a different value.        */
+
+:root {
+
+  /* PRIMARY: brand colour family, primary text and icons */
+  --style-color-primary: var(--color-primary-blue);
+  --style-color-primary-80: var(--color-blue-80);
+  --style-color-primary-60: var(--color-blue-60);
+  --style-color-primary-40: var(--color-blue-40);
+  --style-color-primary-20: var(--color-blue-20);
+
+  /* BACKGROUND AND TEXT ON PRIMARY */
+  --style-color-background: var(--color-primary-white);
+  --style-color-on-primary: var(--color-primary-white);
+  --style-color-black: var(--color-primary-black);
+
+  /* NEUTRAL: grey (silver) colour family */
+  --style-color-neutral-100: var(--color-grey-100);
+  --style-color-neutral-80: var(--color-grey-80);
+  --style-color-neutral-60: var(--color-grey-60);
+  --style-color-neutral-40: var(--color-grey-40);
+  --style-color-neutral-20: var(--color-grey-20);
+
+  /* LINK AND FOCUS */
+  --style-color-link: var(--color-functional-blue);
+  --style-color-link-hover: var(--color-primary-blue);
+  --style-color-focus: var(--color-functional-blue);
+
+  /* LINKS (link.css): Blue 100 navigation, heading and L links, */
+  /* Blue 100 link focus outline (style guide p.15) */
+  --style-color-link-strong: var(--color-blue-100);
+  --style-color-link-focus: var(--color-blue-100);
+
+  /* ACTION HOVER: hover and active state of primary buttons */
+  --style-color-action-hover: var(--color-blue-100);
+
+  /* STATUS: error (red), success (green), warning (yellow) */
+  --style-color-error: var(--color-functional-red);
+  --style-color-error-80: var(--color-red-80);
+  --style-color-error-60: var(--color-red-60);
+  --style-color-error-40: var(--color-red-40);
+  --style-color-error-20: var(--color-red-20);
+
+  --style-color-success: var(--color-functional-green);
+  --style-color-success-80: var(--color-green-80);
+  --style-color-success-60: var(--color-green-60);
+  --style-color-success-40: var(--color-green-40);
+  --style-color-success-20: var(--color-green-20);
+
+  --style-color-warning: var(--color-functional-yellow);
+  --style-color-warning-100: var(--color-yellow-100);
+  --style-color-warning-80: var(--color-yellow-80);
+  --style-color-warning-40: var(--color-yellow-40);
+  --style-color-warning-20: var(--color-yellow-20);
+
+  /* STATUS MESSAGES: alert banner and status message (status.css) background */
+  /* and icon per message type (style guide p.48). Melinda uses the           */
+  /* Kansalliskirjasto colours; the notification (snackbar) has its own       */
+  /* --style-color-message-* tokens below.                                    */
+  --style-color-status-error-background: var(--color-red-40);
+  --style-color-status-error-icon: var(--color-red-100);
+  --style-color-status-alert-background: var(--color-yellow-60);
+  --style-color-status-alert-icon: var(--color-blue-100);
+  --style-color-status-success-background: var(--color-green-40);
+  --style-color-status-success-icon: var(--color-green-100);
+  --style-color-status-info-background: var(--color-blue-40);
+  --style-color-status-info-icon: var(--color-blue-100);
+
+  /* FOOTER: dark blue is always the National Library footer colour */
+  --style-color-footer-background: var(--color-primary-blue);
+  --style-color-footer-text: var(--color-primary-white);
+
+  /* DATA: categories and highlighted / other values in data shown with      */
+  /* components, e.g. slider scale segments and histograms (slider.css).     */
+  /* Order of the categories from the style guide p.25 scale example.        */
+  --style-color-data-1: var(--color-red-80);
+  --style-color-data-2: var(--color-yellow-80);
+  --style-color-data-3: var(--color-teal-80);
+  --style-color-data-4: var(--color-green-80);
+  --style-color-data-highlight: var(--color-teal-100);
+  --style-color-data-muted: var(--color-teal-60);
+
+  /* FONT FAMILIES */
+  --style-font-family-brand: 'DM Serif Text', 'DM Serif Text Regular (file)', serif;
+  --style-font-family-sans-light: 'Public Sans', 'Public Sans Light (file)', sans-serif;
+  --style-font-family-sans-medium: 'Public Sans', 'Public Sans Medium (file)', sans-serif;
+  --style-font-family-sans-semibold: 'Public Sans', 'Public Sans SemiBold (file)', sans-serif;
+  --style-font-family-mono: 'Noto Sans Mono', 'Noto Sans Mono Regular (file)', monospace;
+}
+
+
+/* ---------------------------------------------------------------------------- */
+/* Melinda style (default)                                                      */
+/* Melinda brand colours on top of the Kansalliskirjasto palette.               */
+
+:root,
+[data-style="melinda"] {
+
+  /* ACTION: primary button background */
+  --style-color-action: var(--color-melinda-lightblue-custom);
+
+  /* ACCENT: highlights, progress, decorative borders */
+  --style-color-accent: var(--color-melinda-green-custom);
+  --style-color-accent-secondary: var(--color-melinda-lightblue-custom);
+
+  /* HEADER: primary menu bar */
+  --style-color-header-background: var(--color-melinda-lightblue);
+  --style-color-header-text: var(--color-primary-white);
+  --style-color-header-text-hover: var(--color-primary-blue);
+  /* HEADER: secondary menu bar (header.css) */
+  --style-color-header-secondary-background: var(--color-primary-blue);
+  --style-color-header-secondary-text: var(--color-primary-white);
+  --style-color-header-secondary-text-hover: var(--color-primary-white);
+
+  /* FOOTER: service banner above the National Library banner */
+  --style-color-footer-banner-background: var(--color-melinda-green);
+  --style-color-footer-banner-text-hover: var(--color-primary-blue);
+
+  /* GRADIENT: default gradient overlay colour and text (gradient.css) */
+  --style-color-gradient: var(--color-melinda-darkblue);
+  --style-color-gradient-text: var(--color-primary-white);
+
+  /* TYPOGRAPHY: text colours (typography.css) */
+  /* Melinda dark blue headings, block quote line in Melinda green, */
+  /* image caption background is a 20% tint of Melinda green */
+  --style-color-text: var(--color-primary-blue);
+  --style-color-heading: var(--color-melinda-darkblue);
+  --style-color-quote-line: var(--color-melinda-green-custom);
+  --style-color-caption-background: color-mix(in srgb, var(--color-melinda-green) 20%, var(--color-primary-white));
+
+  /* ICONS: default icon colour (icon.css), Melinda dark blue like the headings */
+  --style-color-icon: var(--color-melinda-darkblue);
+  /* Medium icon links (iconLink.css) have Regular icons in the Melinda style:  */
+  /* Light looks too thin next to the semibold link text in the applications    */
+  --style-icon-link-m-weight: 400;
+
+  /* HIGHLIGHT: flash effect on an element that needs attention */
+  --style-color-highlight: var(--color-functional-yellow);
+  --style-highlight-radius: 1em;
+
+  /* MESSAGES: notification (snackbar) background and icon per message style */
+  --style-color-message-info-background: var(--color-blue-60);
+  --style-color-message-info-icon: var(--color-blue-100);
+  --style-color-message-success-background: var(--color-green-80);
+  --style-color-message-success-icon: var(--color-green-100);
+  --style-color-message-alert-background: var(--color-yellow-80);
+  --style-color-message-alert-icon: var(--color-blue-100);
+  --style-color-message-error-background: var(--color-red-80);
+  --style-color-message-error-icon: var(--color-red-100);
+}
+
+
+/* ---------------------------------------------------------------------------- */
+/* Kansalliskirjasto style                                                      */
+/* Style guide 2021: dark blue and white brand colours, link blue for links     */
+/* and buttons, no Melinda brand colours.                                       */
+
+[data-style="kansalliskirjasto"] {
+
+  /* ACTION: link blue is the primary link and button colour */
+  --style-color-action: var(--color-functional-blue);
+
+  /* ACCENT */
+  --style-color-accent: var(--color-blue-80);
+  --style-color-accent-secondary: var(--color-functional-blue);
+
+  /* HEADER: white menu bar with dark blue text */
+  --style-color-header-background: var(--color-primary-white);
+  --style-color-header-text: var(--color-primary-blue);
+  --style-color-header-text-hover: var(--color-functional-blue);
+  /* HEADER: secondary menu bar, Blue 20 (style guide p.54) */
+  --style-color-header-secondary-background: var(--color-blue-20);
+  --style-color-header-secondary-text: var(--color-primary-blue);
+  --style-color-header-secondary-text-hover: var(--color-functional-blue);
+
+  /* FOOTER */
+  --style-color-footer-banner-background: var(--color-primary-blue);
+  --style-color-footer-banner-text-hover: var(--color-blue-40);
+
+  /* GRADIENT: Blue 100 gradient overlay with white text (style guide p.7) */
+  --style-color-gradient: var(--color-blue-100);
+  --style-color-gradient-text: var(--color-primary-white);
+
+  /* TYPOGRAPHY: Blue 100 text and headings (style guide p.9-13), */
+  /* brand colour quote line and caption background in shade 20 */
+  --style-color-text: var(--color-blue-100);
+  --style-color-heading: var(--color-blue-100);
+  --style-color-quote-line: var(--color-blue-80);
+  --style-color-caption-background: var(--color-blue-20);
+
+  /* ICONS: Blue 100 icons (style guide p.19) */
+  --style-color-icon: var(--color-blue-100);
+  /* Medium icon links: Light icons (style guide p.16) */
+  --style-icon-link-m-weight: 300;
+
+  /* HIGHLIGHT: highlighted cell colour Blue 40 (style guide p.48), 4 px radius */
+  --style-color-highlight: var(--color-blue-40);
+  --style-highlight-radius: 4px;
+
+  /* MESSAGES: alert banner and status message colours (style guide p.48) */
+  --style-color-message-info-background: var(--color-blue-40);
+  --style-color-message-info-icon: var(--color-blue-100);
+  --style-color-message-success-background: var(--color-green-40);
+  --style-color-message-success-icon: var(--color-green-100);
+  --style-color-message-alert-background: var(--color-yellow-60);
+  --style-color-message-alert-icon: var(--color-blue-100);
+  --style-color-message-error-background: var(--color-red-40);
+  --style-color-message-error-icon: var(--color-red-100);
+}
+
+
+/* ---------------------------------------------------------------------------- */
+/* Style-specific content                                                       */
+/* Most markup is the same in both styles. When content differs (for example    */
+/* the logo in the navbar and footer), add both versions to the markup and mark */
+/* them with data-style-only. The version for the other style is hidden.        */
+/*   <img data-style-only="melinda" ...>                                        */
+/*   <img data-style-only="kansalliskirjasto" ...>                              */
+/* The nearest data-style decides, so a style subtree inside a page of the      */
+/* other style shows its own version (@scope stops at the nested style).        */
+
+/* No data-style anywhere above: the Melinda style is used */
+[data-style-only="kansalliskirjasto"]:not(:where([data-style] *)) {
+  display: none !important;
+}
+
+@scope ([data-style="melinda"]) to ([data-style="kansalliskirjasto"]) {
+  [data-style-only="kansalliskirjasto"] {
+    display: none !important;
+  }
+}
+
+@scope ([data-style="kansalliskirjasto"]) to ([data-style="melinda"]) {
+  [data-style-only="melinda"] {
+    display: none !important;
+  }
+}

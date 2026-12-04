@@ -1,0 +1,97 @@
+/* ---------------------------------------------------------------------------- */
+/* Login form                                                                   */
+/* ---------------------------------------------------------------------------- */
+/*                                                                              */
+/* The login form of the Melinda applications (template /templates/loginform    */
+/* of Kansalliskirjasto UI Design). The form is built from the Form components  */
+/* (form.css, formLabel.css, formInput.css, formCheckbox.css, button.css); this */
+/* file only adds what is specific to the login form. It is used alone or       */
+/* inside the login page (loginpage.css).                                       */
+/*                                                                              */
+/*   <form id="loginForm">                                                      */
+/*     <div class="form-container">                                             */
+/*       <div class="form-header">Kirjaudu sisään</div>                         */
+/*       <div class="form-content">                                             */
+/*         username and password: .form-content-section.direction-row >         */
+/*           .form-field-container.full-width                                   */
+/*         terms: .form-content-section.direction-column >                      */
+/*           .form-field-container.checkbox.full-width with an .outer-link      */
+/*       </div>                                                                 */
+/*       <div class="form-footer"><button type="submit">Kirjaudu</button></div> */
+/*     </div>                                                                   */
+/*   </form>                                                                    */
+/*                                                                              */
+/* Specs:                                                                       */
+/*   Form           background --style-color-background (Primary white),        */
+/*                  padding 64 px (form.css), 24 px under 36 rem (mobile)       */
+/*   Header         Headline M in Primary (form.css), 40 px above the fields    */
+/*   Fields         full width, 32 px apart (form.css)                          */
+/*   Password       #passwordVisibilityButton in the input wrapper: an icon     */
+/*   visibility     button without a background, the icon (Font Awesome Light,  */
+/*                  drawn by CSS on the empty span) eye-slash, with             */
+/*                  .visibility-on eye.                                         */
+/*                  Hover: Primary background, icon in On primary.              */
+/*                  A toggle: aria-label "Näytä salasana" stays, form.js sets   */
+/*                  aria-pressed="true" while the password is shown             */
+/*   Submit         primary button in the footer, 40 px under the fields        */
+/*                                                                              */
+/* The colours are --style-* tokens, so the form follows the selected style.    */
+/* ---------------------------------------------------------------------------- */
+
+
+#loginForm {
+
+  .form-container {
+    box-sizing: border-box;
+    width: 100%;
+    background-color: var(--style-color-background);
+
+    /* Mobile: the 64 px padding of form.css would leave the fields too narrow */
+    @media (max-width: 36rem) {
+      padding: var(--spacing-24);
+    }
+  }
+
+  /* The terms text wraps next to the checkbox */
+  .form-field-container.checkbox .outer-link {
+    min-width: 0;
+  }
+
+  /* Password visibility: the icon is set by the visibility-on class (scripts/loginpage.js) */
+  button#passwordVisibilityButton {
+    background-color: transparent;
+    border-color: transparent;
+
+    span {
+      /* passing pointer events to parent element (button) */
+      pointer-events: none;
+
+      &:after {
+        font: var(--fa-font-light);
+        font-size: var(--icon-size-m);
+        content: '\f070';
+      }
+    }
+
+    &.visibility-on {
+
+      span:after {
+        content: '\f06e';
+      }
+
+    }
+
+    &:hover {
+      background-color: var(--style-color-primary);
+      border-color: var(--style-color-primary);
+
+      span {
+        color: var(--style-color-on-primary);
+        background-color: var(--style-color-primary);
+        border-color: var(--style-color-primary);
+      }
+    }
+
+  }
+
+}

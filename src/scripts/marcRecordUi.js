@@ -125,13 +125,13 @@ export function convertFieldsToRecord(fields, settings = {}) { // this should go
   const [leader, ...otherFields] = fields
   //const validationErrors = extractErrorsFromFields(fields); // Validate?
   if (otherFields.length < 1) {
-    return {error: 'no fields'};
+    return {error: 'Tietueessa ei ole kenttiä'};
   }
 
   const filteredFields = otherFields.map(f => filterField(f));  // Drop errors and other extra data
 
   if (leader.tag !== 'LDR') {
-    return {error: 'first field should be leader'};
+    return {error: 'Ensimmäisen kentän pitää olla nimiö (LDR)'};
   }
 
   return {
@@ -153,7 +153,7 @@ function getNonRepeatableDuplicateErrors(fields, tags, result = []) {
     // NB! "tag" value '1' can be used to see how many '1XX' fields there are.
     const relevantFields = fields.filter(f => f.tag.substring(0, currTag.length) === currTag);
     console.log(`${currTag} must be non-repeatable; got ${relevantFields.length} instance(s)`);
-    const currentError = relevantFields.length > 1 ?  [`Non-repeatable ${normalizeTag(currTag)} appears more than once!`] : [];
+    const currentError = relevantFields.length > 1 ?  [`Kenttä ${normalizeTag(currTag)} on toistumaton, mutta se esiintyy useammin kuin kerran`] : [];
     return innerLoop(remaingingTags, [...result, ...currentError]);
   }
 

@@ -1,4 +1,13 @@
 /* ---------------------------------------------------------------------------- */
+/* DEPRECATED                                                                   */
+/*                                                                              */
+/* Styles the old login page (#loginPage). Use layout.css, panel.css,           */
+/* accordion.css and loginform.css (Login page template) instead. See           */
+/* "Deprecated stylesheets" in the README for the migration. Removed in the     */
+/* next major version, after the Melinda applications have moved over.          */
+/* ---------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------------------- */
 /* Styles for login page                                                        */
 /* ---------------------------------------------------------------------------- */
 
@@ -6,8 +15,8 @@
 
   /* Keep until color theme is designed */
   button {
-    background-color: var(--color-primary-blue);
-    border-color: var(--color-primary-blue);
+    background-color: var(--style-color-primary);
+    border-color: var(--style-color-primary);
   }
 
   .panel-container {
@@ -16,62 +25,14 @@
 
     .panel-content {
 
-      &#panelContentForm {
-
-        form#loginForm {
-
-          .form-container {
-
-            .form-content {
-
-              button#passwordVisibilityButton {
-                background-color: transparent;
-                border-color: transparent;
-
-                span {
-                  /* passing pointer events to parent element (button) */
-                  pointer-events: none;
-
-                  &:after {
-                    content: 'visibility_off';
-                  }
-                }
-
-                &.visibility-on {
-
-                  span:after {
-                    content: 'visibility';
-                  }
-
-                }
-
-                &:hover {
-                  background-color: var(--color-blue-100);
-                  border-color: var(--color-blue-100);
-
-                  span {
-                    color: var(--color-primary-white);
-                    background-color: var(--color-blue-100);
-                    border-color: var(--color-blue-100);
-                  }
-                }
-
-              }
-
-            }
-
-          }
-
-        }
-
-      }
+      /* The login form itself: loginform.css */
 
       &#panelContentInstructions {
 
         .info {
           flex-direction: column;
           padding: 64px;
-          color: var(--color-blue-100);
+          color: var(--style-color-primary);
 
           .accordion {
 
@@ -82,7 +43,7 @@
           }
 
           .info-text {
-            color: var(--color-primary-blue);
+            color: var(--style-color-primary);
             font-weight: 500;
             line-height: 24px;
 
@@ -96,7 +57,7 @@
                   white-space: nowrap;
 
                   &:hover {
-                    color: var(--color-primary-blue);
+                    color: var(--style-color-primary);
                   }
 
                 }
@@ -107,14 +68,14 @@
 
                 a {
                   text-decoration-line: underline;
-                  text-decoration-color: var(--color-functional-blue);
+                  text-decoration-color: var(--style-color-link);
                   text-decoration-style: dotted;
                   text-decoration-thickness: 2px;
                   text-underline-offset: 2px;
 
 
                   &:hover {
-                    text-decoration-color: var(--color-primary-blue);
+                    text-decoration-color: var(--style-color-primary);
                     text-decoration-style: solid;
                   }
 
@@ -142,7 +103,7 @@
               font-size: var(--font-size-headline-medium);
               font-weight: var(--font-weight-headline);
               line-height: var(--font-line-height-headline-medium);
-              color: var(--color-primary-blue);
+              color: var(--style-color-primary);
               padding-bottom: 40px;
 
               &.outer-link,
