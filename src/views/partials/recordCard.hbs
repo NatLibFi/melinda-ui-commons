@@ -10,6 +10,19 @@
     <select id="match" aria-label="Vastaava tietue"></select>
   {{/sharedPartials/recordCard}}
 
+  A toolbar under the header (for example the row actions of a record editor) goes in an inline partial
+  recordCardToolbar in the block; without it nothing is rendered:
+
+  {{#> sharedPartials/recordCard id="editorCard" title="Muokattava tietue"}}
+    {{#*inline "recordCardToolbar"}}
+    <div class="record-card-toolbar toolbar toolbar-compact">
+      <div class="toolbar-actions" role="group" aria-label="Kentän toiminnot">
+        <button type="button" class="toolbar-action">...</button>
+      </div>
+    </div>
+    {{/inline}}
+  {{/sharedPartials/recordCard}}
+
   setRecordCard(card, {title, note, record}) of scripts/recordCard.js fills the card. --}}
 <div class="record-card"{{#if id}} id="{{id}}"{{/if}}{{#if showLabel}} data-show-label="{{showLabel}}"{{/if}}{{#if hideLabel}} data-hide-label="{{hideLabel}}"{{/if}}{{#if emptyLabel}} data-empty-label="{{emptyLabel}}"{{/if}}>
   <div class="record-card-header">
@@ -23,6 +36,7 @@
       <i class="fa-light fa-chevron-down" aria-hidden="true"></i>
     </button>
   </div>
+  {{#> recordCardToolbar}}{{/recordCardToolbar}}
   <div class="record-card-note"{{#if id}} id="{{id}}-note"{{/if}} hidden></div>
   <div class="record-card-content">
     <div class="marc-record"></div>

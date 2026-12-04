@@ -86,7 +86,7 @@ function removeActiveRow(event) {
       }
       return;
     }
-    displayErrors('No active row detected!');
+    displayErrors('Valitse ensin kenttä');
     //console.log("No editor row selected (for deletion)")
 }
 
@@ -101,7 +101,7 @@ function addNewRowAbove(event, settings) {
         newElem.focus();
         return;
     }
-    //displayErrors('No active row detected!');
+    //displayErrors('Valitse ensin kenttä');
 
      // The next command adds row to the end, should we add it to the start?
      // But where it should be added? After LDR, after control fields (00X), or...
@@ -118,7 +118,7 @@ function addNewRowBelow(event, settings) {
     newElem.focus();
     return;
   }
-  //displayErrors('No active row detected!');
+  //displayErrors('Valitse ensin kenttä');
   addRowFallback(settings, true);
 }
 

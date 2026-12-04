@@ -280,25 +280,25 @@ export function stringToMarcField(str, subfieldCodePrefix = '$$') { // export si
     console.log(`String2field: '${str}', '${subfieldCodePrefix}'`);
     const len = str.length;
     if (len <= 3) {
-      return {tag: str, error: `Incomplete field ${str}`};
+      return {tag: str, error: `Kenttä ${str} on keskeneräinen`};
     }
 
     const tag = str.substring(0, 3);
 
     const ind1 = normalizeIndicator(str.substring(3, 4), tag);
     if ( len === 4) {
-      return {tag, ind1, error: `Incomplete field ${tag}`}; //, ind2: ' '};
+      return {tag, ind1, error: `Kenttä ${tag} on keskeneräinen`}; //, ind2: ' '};
     }
 
     const ind2 = normalizeIndicator(str.substring(4, 5), tag);
     if ( len === 5) {
-      return {tag, ind1, ind2, error: `Incomplete field ${tag}`};
+      return {tag, ind1, ind2, error: `Kenttä ${tag} on keskeneräinen`};
     }
 
     const rest = str.substring(5);
     if (!isDataFieldTag(tag)) {
       // Should we check tag-specific control field lengths here? (eg. 008 is always 40 chars etc)
-      return {tag, ind1, ind2, value: rest.replace(/#/gu, ' '), error: rest.length == 0 ? `Control field ${tag} contains no data` : false};
+      return {tag, ind1, ind2, value: rest.replace(/#/gu, ' '), error: rest.length == 0 ? `Ohjauskentässä ${tag} ei ole tietoja` : false};
     }
 
     const {subfields, error} = convertDataToSubfields(tag, rest, subfieldCodePrefix);
@@ -330,37 +330,37 @@ export function stringToMarcField(str, subfieldCodePrefix = '$$') { // export si
 
 function convertDataToSubfields(tag, data, separator = '$$') {
     if (separator.length < 1) {
-      return {subfields: [], error: 'Missing subfield separator string'};
+      return {subfields: [], error: 'Osakentän erotin puuttuu'};
     }
     if ( data.length < separator.length + 2 ) {
-      return {subfields: [], error: 'Not enough data yet'};
+      return {subfields: [], error: 'Kentässä ei ole vielä tarpeeksi tietoja'};
     }
     if ( data.substring(0, separator.length) !== separator ) {
-      return {subfields: [], error: `Data segment should begin with '${separator}'`};
+      return {subfields: [], error: `Kentän sisällön pitää alkaa osakentän erottimella '${separator}'`};
     }
     const data2 = data.substring(separator.length);
     const subfieldStrings = data2.split(separator);
 
     const noSubfieldCodeIndex = subfieldStrings.findIndex((sf, i) => sf.length < 1); // 1st char is code and the rest is data
     if (noSubfieldCodeIndex > -1) {
-      return{subfields: [], error: `Subfield #${noSubfieldCodeIndex+1} does not contain a subfield code (nor data)`};
+      return{subfields: [], error: `Osakentässä ${noSubfieldCodeIndex+1} ei ole osakenttäkoodia eikä sisältöä`};
     }
 
     const illegalSubfieldCodeIndex = subfieldStrings.findIndex((sf, i) => sf.match(/^[^a-z0-9]/u));
     if (illegalSubfieldCodeIndex > -1) {
-      return {subfields: [], error: `Subfield #${illegalSubfieldCodeIndex+1} has unexpected subfield code '${subfieldStrings[illegalSubfieldCodeIndex].substring(0, 1)}'`};
+      return {subfields: [], error: `Osakentässä ${illegalSubfieldCodeIndex+1} on virheellinen osakenttäkoodi '${subfieldStrings[illegalSubfieldCodeIndex].substring(0, 1)}'`};
     }
 
     if (tag !== 'CAT') { // CAT's empty $b is so common, that there's no point to complain about it, esp. as it is oft uneditable.
       const emptySubfieldIndex = subfieldStrings.findIndex((sf, i) => sf.length < 2); // 1st char is code and the rest is data
       if (emptySubfieldIndex > -1) {
-        return{subfields: [], error: `Subfield #${emptySubfieldIndex+1} (${separator}${subfieldStrings[emptySubfieldIndex].substring(0, 1)}) does not contain any data`};
+        return{subfields: [], error: `Osakentässä ${emptySubfieldIndex+1} (${separator}${subfieldStrings[emptySubfieldIndex].substring(0, 1)}) ei ole sisältöä`};
       }
     }
 
     const subfields = subfieldStrings.map(str => stringToSubfield(str));
     if (tag === 'TAG') { // Added row that has not been renamed
-      return { subfields: subfields, error: `Illegal tag name`};
+      return { subfields: subfields, error: `Virheellinen kenttätunnus`};
     }
     return { subfields: subfields, error: false};
 

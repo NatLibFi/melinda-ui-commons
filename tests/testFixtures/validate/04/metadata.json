@@ -1,7 +1,7 @@
 {
   "description": "04 validate field: first subfield does not start where it ought to",
   "input": ["700##aaa|foo|Bcontent"],
-  "errors": ["700: Data segment should begin with '|'"],
+  "errors": ["700: Kentän sisällön pitää alkaa osakentän erottimella '|'"],
   "only": false,
   "decorator": {
     "subfieldCodePrefix": "|"

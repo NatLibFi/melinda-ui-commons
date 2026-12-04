@@ -16,6 +16,7 @@
 /*           <i class="fa-light fa-chevron-down" aria-hidden="true"></i>        */
 /*         </button>                                                            */
 /*       </div>                                                                 */
+/*       <div class="record-card-toolbar toolbar toolbar-compact">...</div>     */
 /*       <div class="record-card-note" hidden></div>                            */
 /*       <div class="record-card-content">                                      */
 /*         <div class="marc-record"></div>                                      */
@@ -36,6 +37,9 @@
 /*   Toggle    40 x 40 px icon button, fa-light fa-chevron-down 16 px in        */
 /*             Primary, turned up when the note is open. Hover Primary 40       */
 /*             background, pressed Primary 60, focus 2 px outline               */
+/*   Toolbar   Optional, under the header: the compact toolbar (toolbar.css)    */
+/*             with its actions left aligned, padding 8 px 24 px, 24 px apart,  */
+/*             1 px Primary 40 bottom border                                    */
 /*   Note      Primary 20 (Blue 20) background, padding 16 px 24 px, Body S,    */
 /*             <b> labels bold, 1 px Primary 40 bottom border                   */
 /*   Content   padding 16 px 24px 24 px. "No record" text in Grey 100           */
@@ -110,6 +114,23 @@
   select:focus-visible {
     outline: 2px solid var(--style-color-link-focus);
     outline-offset: 1px;
+  }
+}
+
+/* A block with only inline partials (recordCardToolbar) leaves the actions empty */
+.record-card .record-card-actions:not(:has(*)) {
+  display: none;
+}
+
+/* Toolbar under the header: the compact toolbar (toolbar.css) inside the card */
+.record-card .record-card-toolbar.toolbar {
+  margin: 0;
+  border-bottom: var(--record-card-border);
+
+  .toolbar-actions {
+    justify-content: flex-start;
+    gap: var(--spacing-8) var(--spacing-24);
+    padding: var(--spacing-8) var(--record-card-padding-inline);
   }
 }
 

@@ -194,8 +194,8 @@
 
           &:hover,
           /* hovering with mouse over options */
-          &:focus {
-            /* navigating with keyboard over options */
+          &.active {
+            /* navigating with keyboard over options: the active option (aria-activedescendant of the input) */
             color: var(--style-color-on-primary);
             background-color: var(--style-color-link);
           }
@@ -218,7 +218,8 @@
 
           .custom-option {
 
-            &:hover {
+            &:hover,
+            &.active {
               background-color: var(--style-color-primary-60);
             }
           }

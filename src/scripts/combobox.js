@@ -1,6 +1,21 @@
 //---------------------------------------------------------------------------//
 // Combobox                                                                  //
-// - creates a combobox element and the functionalities                      // 
+// - creates a combobox element and the functionalities                      //
+//                                                                           //
+// An option is {header, value, content, searchTerms}:                       //
+// - header: the option text, shown in the input when selected               //
+// - content: optional text under the header                                 //
+// - searchTerms: optional array of other names the option is found with.    //
+//   They are not shown, except the ones that match the search, under the    //
+//   header ("Myös: ..."), so the user sees why the option was found         //
+//                                                                           //
+// Accessibility: the WAI-ARIA combobox pattern (APG, list autocomplete)     //
+// - input: role combobox, aria-autocomplete list, aria-expanded,            //
+//   aria-controls (the listbox), named by its label                         //
+// - options list: role listbox; options: role option, aria-selected         //
+// - the focus stays in the input: arrow up and down move the active option  //
+//   (aria-activedescendant), Enter selects it, Escape closes the list       //
+// - the number of matches is told in a polite live region after typing      //
 //---------------------------------------------------------------------------//
 
 import {getAllDescendants} from './elements.js';
@@ -20,7 +35,11 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
   const inputWrapper = document.querySelector(`#${comboboxId} .input-wrapper`);
   const customWrapper = document.querySelector(`#${comboboxId} .custom-wrapper`);
   const allComboboxes = document.querySelectorAll('.combobox');
+  const listboxId = `${comboboxId}-listbox`;
+  const liveRegion = document.createElement('div');
+  let announceTimeout;
 
+  setUpAria();
   createComboboxElements();
   addComboboxListeners();
 
@@ -38,7 +57,56 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
   function addComboboxListeners() {
     addInputWrapperListeners();
     addCustomWrapperListeners();
+    addEscapeListener();
     addWindowListeners();
+  }
+
+
+  //--------------------------------------------------------
+  // Accessibility: roles and properties that do not change
+
+  function setUpAria() {
+    input.setAttribute('role', 'combobox');
+    input.setAttribute('aria-autocomplete', 'list');
+    input.setAttribute('aria-expanded', 'false');
+    input.setAttribute('aria-controls', listboxId);
+
+    // The label names the input (by its for attribute, or by aria-labelledby when the label has no for) and the listbox
+    const label = combobox.querySelector('.label-wrapper label');
+    if (label) {
+      label.id ||= `${comboboxId}-label`;
+
+      if (!input.id || label.htmlFor !== input.id) {
+        input.setAttribute('aria-labelledby', label.id);
+      }
+    }
+
+    // The hidden select only holds the value for the form
+    select.setAttribute('aria-hidden', 'true');
+    select.tabIndex = -1;
+
+    // The arrow button is for the mouse: the keyboard opens the list with arrow down
+    const button = inputWrapper.querySelector('button');
+    if (button) {
+      button.tabIndex = -1;
+      button.type = 'button';
+      if (!button.hasAttribute('aria-label')) {
+        button.setAttribute('aria-label', 'Näytä vaihtoehdot');
+      }
+    }
+
+    liveRegion.classList.add('visually-hidden');
+    liveRegion.setAttribute('role', 'status');
+    liveRegion.setAttribute('aria-live', 'polite');
+    combobox.append(liveRegion);
+  }
+
+  // The number of matches, told after the user stops typing for a moment
+  function announce(text) {
+    clearTimeout(announceTimeout);
+    announceTimeout = setTimeout(() => {
+      liveRegion.textContent = text;
+    }, 500);
   }
 
 
@@ -83,9 +151,16 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
 
   function createVisibleOptions() {
     const divCustomSelect = createElementWithClassAndInnerHtml('div', 'custom-select');
+    divCustomSelect.id = listboxId;
+    divCustomSelect.setAttribute('role', 'listbox');
 
-    comboboxOptions.forEach(option => {
-      divCustomSelect.append(createNewVisibleOption(option));
+    const label = combobox.querySelector('.label-wrapper label');
+    if (label?.id) {
+      divCustomSelect.setAttribute('aria-labelledby', label.id);
+    }
+
+    comboboxOptions.forEach((option, index) => {
+      divCustomSelect.append(createNewVisibleOption(option, index));
     })
 
     addNoResultsOption();
@@ -95,6 +170,7 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
 
     function addNoResultsOption() {
       const noResultsOption = createNewVisibleOption({header: 'Ei hakutuloksia'});
+      noResultsOption.setAttribute('aria-disabled', 'true');
 
       if (divCustomSelect.hasChildNodes()) {
         noResultsOption.classList.add('hidden');
@@ -119,10 +195,6 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
       handleInputWrapperClick(event);
     })
 
-    inputWrapper.addEventListener('keydown', event => {
-      handleInputWrapperKeydown(event);
-    })
-
     input.addEventListener('input', event => {
       handleInputChange(event);
     })
@@ -143,12 +215,27 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
         handleOptionClick(event);
       })
 
-      option.addEventListener('keydown', event => {
-        handleOptionKeydown(event);
+      // The focus stays in the input: a press on an option does not move it
+      option.addEventListener('mousedown', event => {
+        event.preventDefault();
       })
 
     });
 
+  }
+
+  // Escape in an open combobox closes only the options list: the event stops here, so a toolbar dropdown or a
+  // dialog around the combobox stays open (their Escape listeners are on the window)
+  function addEscapeListener() {
+    combobox.addEventListener('keydown', event => {
+      if (isExpanded() && event.code === 'Escape') {
+        eventHandled(event);
+        refreshOptions();
+        restoreSelectedOption();
+        closeAllComboboxes();
+        input.focus();
+      }
+    });
   }
 
   function addWindowListeners() {
@@ -194,6 +281,7 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
       }
 
       toggleOptionsList();
+      input.focus(); // the button is for the mouse: the focus goes back to the input
     }
 
     function handleInputClick() {
@@ -214,12 +302,6 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
 
   }
 
-  function handleInputWrapperKeydown(event) {
-    if (combobox.classList.contains('expanded') && event.code === 'ArrowDown') {
-      getAllCustomOptions()[0].focus();
-    }
-  }
-
   function handleInputChange(event) {
     eventHandled(event);
 
@@ -236,13 +318,18 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
       showNoResultsOption();
     }
 
+    announce(filteredOptions.length === 0 ? 'Ei hakutuloksia' : `${filteredOptions.length} ${filteredOptions.length === 1 ? 'tulos' : 'tulosta'}`);
+
     function filterOptions(filter) {
-      return comboboxOptions.filter(option => option.header?.toLowerCase().includes(filter) || option.content?.toLowerCase().includes(filter));
+      return comboboxOptions.filter(option => option.header?.toLowerCase().includes(filter) ||
+        option.content?.toLowerCase().includes(filter) ||
+        getMatchedSearchTerms(option, filter).length > 0);
     }
 
     function showMatchedOptions() {
       filteredOptions.forEach(option => {
         const customOption = getCustomOption(option.value);
+        showMatchedSearchTerms(customOption, option);
         underlineMatches(customOption);
         customOption.classList.remove('hidden');
 
@@ -258,56 +345,48 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
 
     }
 
+    // The option was found by its other names only: show them under the header
+    function showMatchedSearchTerms(customOption, option) {
+      if (!filter || option.header?.toLowerCase().includes(filter) || option.content?.toLowerCase().includes(filter)) {
+        return;
+      }
+
+      const matchedTerms = getMatchedSearchTerms(option, filter);
+      const content = customOption.querySelector('.custom-option-content');
+      content.textContent = `Myös: ${matchedTerms.slice(0, 5).join(', ')}${matchedTerms.length > 5 ? ', …' : ''}`;
+    }
+
   }
 
   function handleInputKeydown(event) {
-    if (combobox.classList.contains('expanded') && event.code === 'ArrowDown') {
-      getAllCustomOptions()[0].focus();
+    // Arrow down and up open the list and move the active option; the focus stays in the input
+    if (event.code === 'ArrowDown' || event.code === 'ArrowUp') {
+      eventHandled(event);
+
+      if (!isExpanded()) {
+        showOptionsList();
+        setActiveOption(getActiveOption() || getSelectedCustomOption() || getShownOptions()[0]);
+        return;
+      }
+
+      moveActiveOption(event.code === 'ArrowDown' ? 1 : -1);
+      return;
+    }
+
+    // Enter selects the active option, or the first option shown, instead of submitting the form with the old value
+    if (isExpanded() && (event.code === 'Enter' || event.code === 'NumpadEnter')) {
+      eventHandled(event);
+      const option = getActiveOption() || getShownOptions()[0];
+
+      if (option) {
+        selectOption(option);
+      }
     }
   }
 
   function handleOptionClick(event) {
     eventHandled(event);
     selectOption(event.target);
-  }
-
-  function handleOptionKeydown(event) {
-
-    if (!combobox.classList.contains('expanded')) {
-      return;
-    }
-
-    if (event.code === 'ArrowDown') {
-      eventHandled(event);
-
-      const nextOption = event.target.nextSibling;
-
-      if (nextOption.dataset.value === 'undefined') {
-        return;
-      }
-
-      nextOption.focus();
-    }
-
-    if (event.code === 'ArrowUp') {
-      eventHandled(event);
-
-      const previousOption = event.target.previousSibling;
-
-      if (!previousOption) {
-        input.focus();
-        return;
-      }
-
-      previousOption.focus();
-    }
-
-    if ((event.code === 'Enter' || event.code === 'NumpadEnter')) {
-      eventHandled(event);
-
-      selectOption(event.target);
-    }
-
   }
 
   function handleWindowClick(event) {
@@ -345,19 +424,22 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
   function closeAllComboboxes() {
     allComboboxes.forEach(combobox => {
       combobox.classList.remove('expanded');
+      const comboboxInput = combobox.querySelector('input[role="combobox"]');
+      comboboxInput?.setAttribute('aria-expanded', 'false');
+      comboboxInput?.removeAttribute('aria-activedescendant');
     });
   }
 
-  function createNewVisibleOption(optionObject) {
+  // index: the place of the option in comboboxOptions, for its id. No index: the "no results" option
+  function createNewVisibleOption(optionObject, index) {
     const customOptionDiv = createElementWithClassAndInnerHtml('div', 'custom-option');
     customOptionDiv.dataset.value = optionObject.value;
+    customOptionDiv.id = `${comboboxId}-option-${index ?? 'none'}`;
+    customOptionDiv.setAttribute('role', 'option');
+    customOptionDiv.setAttribute('aria-selected', 'false');
 
     const customOptionHeader = createElementWithClassAndInnerHtml('div', 'custom-option-header', optionObject.header);
     const customOptionContent = createElementWithClassAndInnerHtml('div', 'custom-option-content', optionObject.content);
-
-    customOptionDiv.tabIndex = 0;
-    customOptionHeader.tabIndex = -1;
-    customOptionContent.tabIndex = -1;
 
     customOptionDiv.append(customOptionHeader, customOptionContent);
 
@@ -373,9 +455,22 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
   }
 
   function decorateMatch(string, substring) {
+    if (!substring) {
+      return string;
+    }
+
+    // The search text is matched as it is: ( ) . * and other characters of regular expressions are escaped
     const underlinedSubstring = `<span class="underlined">$&</span>`;
-    const regExp = new RegExp(`${substring}`, 'gi');
+    const regExp = new RegExp(substring.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
     return string.replace(regExp, underlinedSubstring);
+  }
+
+  function getMatchedSearchTerms(option, filter) {
+    if (!filter || !Array.isArray(option.searchTerms)) {
+      return [];
+    }
+
+    return option.searchTerms.filter(term => term.toLowerCase().includes(filter));
   }
 
   function getAllCustomOptions() {
@@ -391,6 +486,53 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
     return select.options[select.options.selectedIndex];
   }
 
+  function getSelectedCustomOption() {
+    const selectedOption = getSelectedOption();
+    return selectedOption ? getCustomOption(selectedOption.value) : undefined;
+  }
+
+  // The options shown in the list (not filtered out), without the "no results" option
+  function getShownOptions() {
+    return [...getAllCustomOptions()].filter(option => !option.classList.contains('hidden') && option.dataset.value !== 'undefined');
+  }
+
+  function getActiveOption() {
+    const activeId = input.getAttribute('aria-activedescendant');
+    return activeId ? document.getElementById(activeId) : undefined;
+  }
+
+  // The active option: highlighted, told by the screen reader (aria-activedescendant) and scrolled into view
+  function setActiveOption(option) {
+    getAllCustomOptions().forEach(customOption => customOption.classList.remove('active'));
+
+    if (!option) {
+      input.removeAttribute('aria-activedescendant');
+      return;
+    }
+
+    option.classList.add('active');
+    input.setAttribute('aria-activedescendant', option.id);
+    option.scrollIntoView({block: 'nearest'});
+  }
+
+  // step 1: the next option shown, -1: the previous one. Stops at the first and the last option
+  function moveActiveOption(step) {
+    const shownOptions = getShownOptions();
+
+    if (shownOptions.length === 0) {
+      return;
+    }
+
+    const index = shownOptions.indexOf(getActiveOption());
+    const nextIndex = index === -1 ? (step > 0 ? 0 : shownOptions.length - 1) : Math.min(Math.max(index + step, 0), shownOptions.length - 1);
+    setActiveOption(shownOptions[nextIndex]);
+  }
+
+  function markSelected(customOption, selected) {
+    customOption.dataset.selected = selected ? 'true' : 'false';
+    customOption.setAttribute('aria-selected', selected ? 'true' : 'false');
+  }
+
   function hideAllOptions() {
     const allCustomOptions = getAllCustomOptions();
 
@@ -401,6 +543,8 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
 
   function hideOptionsList() {
     combobox.classList.remove('expanded');
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
   }
 
   function isExpanded() {
@@ -411,6 +555,7 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
     customWrapper.replaceChildren();
     createVisibleOptions();
     addCustomWrapperListeners();
+    input.removeAttribute('aria-activedescendant');
   }
 
   function refreshSelectedOption() {
@@ -421,13 +566,13 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
     }
 
     const selectedCustomOption = getCustomOption(selectedOption.value);
-    selectedCustomOption.dataset.selected = "true";
+    markSelected(selectedCustomOption, true);
   }
 
   function restoreSelectedOption() {
     input.value = '';
 
-    if (select.selectedIndex > 0) {
+    if (select.selectedIndex >= 0) {
       const selectedOption = getSelectedOption();
 
       input.value = selectedOption.text;
@@ -460,7 +605,7 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
 
     unselectOptions();
 
-    selectedCustomOption.dataset.selected = "true";
+    markSelected(selectedCustomOption, true);
 
     select.value = value;
     input.value = selectedCustomOptionHeader;
@@ -474,6 +619,7 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
   function showOptionsList() {
     closeAllComboboxes();
     combobox.classList.add('expanded');
+    input.setAttribute('aria-expanded', 'true');
   }
 
   function toggleOptionsList() {
@@ -486,7 +632,7 @@ export function createCombobox({comboboxId, comboboxOptions = [], comboboxSelect
     const allCustomOptions = getAllCustomOptions();
 
     allCustomOptions.forEach(customOption => {
-      customOption.dataset.selected = "false";
+      markSelected(customOption, false);
     });
 
     select.value = '';
