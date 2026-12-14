@@ -55,7 +55,8 @@
   /* ACTION HOVER: hover and active state of primary buttons */
   --style-color-action-hover: var(--color-blue-100);
 
-  /* STATUS: error (red), success (green), warning (yellow) */
+  /* STATUS: error (red), success (green), warning (yellow). The message style of a  */
+  /* warning is alert (status-alert, --style-color-*-alert-*, snackbar 'alert')       */
   --style-color-error: var(--color-functional-red);
   --style-color-error-80: var(--color-red-80);
   --style-color-error-60: var(--color-red-60);
@@ -71,6 +72,7 @@
   --style-color-warning: var(--color-functional-yellow);
   --style-color-warning-100: var(--color-yellow-100);
   --style-color-warning-80: var(--color-yellow-80);
+  --style-color-warning-60: var(--color-yellow-60);
   --style-color-warning-40: var(--color-yellow-40);
   --style-color-warning-20: var(--color-yellow-20);
 
@@ -159,7 +161,9 @@
   --style-color-highlight: var(--color-functional-yellow);
   --style-highlight-radius: 1em;
 
-  /* MESSAGES: notification (snackbar) background and icon per message style */
+  /* MESSAGES: notification (snackbar) background and icon per message style.  */
+  /* The 80 shades, but info is Blue 60: Blue 80 is much darker than the other  */
+  /* 80 shades and the text on it would be hard to read                        */
   --style-color-message-info-background: var(--color-blue-60);
   --style-color-message-info-icon: var(--color-blue-100);
   --style-color-message-success-background: var(--color-green-80);

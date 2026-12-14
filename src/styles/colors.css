@@ -45,9 +45,9 @@
 
     /* FUNCTIONAL COLORS */
     /*  - blue: primary link and button colour, in forms used as a focus colour */
-    /*  - red: warning, error, rejected. Use in forms and alerts */
-    /*  - green: OK, pass, accepted. use in forms and alerts */
-    /*  - yellow: alert, attention, use in only bacground color */
+    /*  - red: error, rejected. Use in forms and messages */
+    /*  - green: OK, pass, accepted. Use in forms and messages */
+    /*  - yellow: warning, attention (alert messages). Use only as a background colour */
     --color-functional-blue: #0D2FC4;
     --color-functional-red: #A0270A;
     --color-functional-green: #3A785E;
