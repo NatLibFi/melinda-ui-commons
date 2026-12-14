@@ -1,0 +1,9 @@
+{
+  "description": "06 validate field: malformed tag, also when the content is malformed too; letter tags are fine",
+  "input": ["4e3##$$aLorum ipsum.", "4e3##Lorum ipsum.", "TAG##$$aLorum ipsum.", "CAT##$$aLOAD$$b", "LOW##$$aFIKKA", "245##$$aNimeke."],
+  "errors": ["4e3: Virheellinen kenttätunnus", "4e3: Virheellinen kenttätunnus", "TAG: Virheellinen kenttätunnus"],
+  "only": false,
+  "decorator": {
+    "subfieldCodePrefix": "$$"
+  }
+}

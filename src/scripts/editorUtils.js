@@ -284,6 +284,8 @@ export function stringToMarcField(str, subfieldCodePrefix = '$$') { // export si
     }
 
     const tag = str.substring(0, 3);
+    // Three digits or capital letters (CAT, LOW, SID...), as edit's record file check. TAG: an added row not yet named
+    const tagError = (/^[0-9A-Z]{3}$/u).test(tag) && tag !== 'TAG' ? false : `${tag}: Virheellinen kenttätunnus`;
 
     const ind1 = normalizeIndicator(str.substring(3, 4), tag);
     if ( len === 4) {
@@ -302,9 +304,7 @@ export function stringToMarcField(str, subfieldCodePrefix = '$$') { // export si
     }
 
     const {subfields, error} = convertDataToSubfields(tag, rest, subfieldCodePrefix);
-    const tagAndError = error ? `${tag}: ${error}` : error;
-    //if (subfields.length === 0) {
-    console.log(`TAG='${tag}'`);
+    const tagAndError = tagError || (error ? `${tag}: ${error}` : error);
 
     if (subfields.length === 0) {
       //console.log(`Failed to parse '${str}': ${error}`);
@@ -359,9 +359,6 @@ function convertDataToSubfields(tag, data, separator = '$$') {
     }
 
     const subfields = subfieldStrings.map(str => stringToSubfield(str));
-    if (tag === 'TAG') { // Added row that has not been renamed
-      return { subfields: subfields, error: `Virheellinen kenttätunnus`};
-    }
     return { subfields: subfields, error: false};
 
     function stringToSubfield(str) {
